@@ -35,7 +35,12 @@ std::string Time::getCurrentTime() const {
     return "[" + currentTime + "]" + " L'orario attuale è " + currentTime;
 }
 
-
+//resetta Time
+void Time::reset(){
+    ora=0; 
+    minuti=0;
+    currentTime = formato(ora, minuti);
+}
 
 
 
@@ -73,6 +78,8 @@ public:
 
     // Restituisce l'orario corrente in formato stringa
     std::string getCurrentTime() const;
+    // Reimposta l'orario a 00:00
+    void reset();
 };
 
 #endif //TIME_H
