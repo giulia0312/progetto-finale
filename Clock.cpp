@@ -1,3 +1,5 @@
+//bozza di bozza
+
 // Imposta un nuovo orario e simula il programma giornaliero
 void Time::setTime(int h, int min) {
 
