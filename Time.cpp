@@ -42,51 +42,6 @@ void Time::reset(){
     currentTime = formato(ora, minuti);
 }
 
-
-
-
-
-
-
-Time.h
-
-
-
-#ifndef TIME_H
-#define TIME_H
-
-#include <string> //per std::string
-
-class Time {
-private:
-    int ora;                     // Ore attuali
-    int minuti;                  // Minuti attuali
-    std::string currentTime;     // Orario corrente in formato stringa
-
-    // Verifica la validità dell'orario (range 00:00 - 23:59)
-    bool checkTime(int h, int min) const;
-
-    // Verifica se l'orario fornito è nel futuro rispetto a quello corrente
-    bool isFutureTime(int h, int min) const;
-
-    // Restituisce l'orario in formato stringa [HH:MM]
-    std::string formato(int h, int min) const;
-
-public:
-    // Costruttore
-    Time();
-
-    // Restituisce l'orario corrente in formato stringa
-    std::string getCurrentTime() const;
-    // Reimposta l'orario a 00:00
-    void reset();
-};
-
-#endif //TIME_H
-
-
-
-
 //bozza di bozza dell'ipotetico setTime
 
 // Imposta un nuovo orario e simula il programma giornaliero
