@@ -24,8 +24,8 @@ class HomeSystem {
       Device find(std::string name);
       float getTotalPower();
       bool powerOverload();
-      void deactivateDevice();
-      bool isM(const Device& a); //da sistemare
+      void removeActiveDevice(Device device);
+      bool isM(Device device);
 
 
       public:
@@ -68,12 +68,32 @@ class HomeSystem {
             //Calculates the Total Power
             float HomeSystem::getTotalPower();
 
-            //hecks if a Device is Manual, da sistemare
-            bool HomeSystem::isM(const Device& a);
-
             //Checks if there's Power Overload
             bool HomeSystem::checkPowerOverload();
 
-};
+            //Removes a Device from the list of Active Devices, once turned off
+            void HomeSystem::removeActiveDevice(Device device);
+            
+            //Checks if a Device is Manual
+            bool HomeSystem::isM(const Device device);
 
+            /*PER CLASSE DEVICE MI SERVIREBBE IMPLEMETNATAT QUESTA FUNZIONE removeTimer()
+            che mi rimuove tutti i timer associati a un dispositivo
+             class Device {
+             Time startTime;
+            Time stopTime;
+             bool hasStartTime = false;
+            bool hasStopTime = false;
+
+            public:
+             void removeTimer() {
+                  hasStartTime = false;
+                   hasStopTime = false;
+            }
+            così posso usarlo per remove
+
+            e una funzione ShowStatus() che ritorna il nome di un Device, se è attivo o no, e la potenza del device
+};
+*/
+};
 #endif //HOMESYSTEM_H
