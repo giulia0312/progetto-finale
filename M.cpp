@@ -2,7 +2,6 @@
 
 #include <stdexcept>
 
-// COSTRUTTORI
 M::M(Id id, const std::string& n) : Device(id, n) {
     if(id == Id::FV){   //Impianto fotovoltaico
         ID = "FV";
@@ -24,9 +23,7 @@ M::M(Id id, const std::string& n) : Device(id, n) {
         throw std::invalid_argument("Il dispositivo non è disponibile.");
 }
 
-
-void M::setStopTime(Clock t)
-{
+void M::setStopTime(Clock t){
     stopTime = t;
 }
 
