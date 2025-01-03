@@ -18,10 +18,19 @@ using namespace std;
 rete, fornito in fase di inizializzazione del sistema, pari a 3,5 kW*/
 HomeSystem::HomeSystem(const float maxPower)
     : POWER{maxPower} 
-    
 {
     //costruisco tutti i dispositivi
-    CP::CP(Device::Id , "");
+    devices.push_back(CP::CP(Device::Id LT, "Lavatrice"));    //Lavatrice
+    devices.push_back(CP::CP(Device::Id LS, "Lavastoviglie"));    //Lavastoviglie
+    devices.push_back(CP::CP(Device::Id TP, "Tapparelle"));    //Tapparelle
+    devices.push_back(CP::CP(Device::Id FM, "Microonde"));    //Forno a microonde
+    devices.push_back(CP::CP(Device::Id AS, "Asciugatrice"));    //Asciugatrice
+    devices.push_back(CP::CP(Device::Id TV, "Televisore"));    //Televisore
+    devices.push_back(M::M(Device::Id FV, "Fotovoltaico"));    //Impianto fotovoltaico
+    devices.push_back(M::M(Device::Id TS, "Termostato"));    //Pompa di calora + Termostato
+    devices.push_back(M::M(Device::Id SB, "Scaldabagno"));    //Scaldabagno
+    devices.push_back(M::M(Device::Id FR, "Frigorifero"));    //Frigorifero
+    
     currentPower = 0;
 }
 
