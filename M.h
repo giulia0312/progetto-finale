@@ -5,7 +5,7 @@
 
 //classe derivata che gestisce i dispositivi Manuali
 class M : public Device{
-    Clock stopTime;
+    Time stopTime;
 
     public:
     M(Id id, const std::string& n);
