@@ -30,12 +30,12 @@ string HomeSystem::setOn(string name){
         device.turnOn(currentTime);
         currentPower += device.getPower();
         activeDevices.push_back(device);
-        output << currentTime.toString() << " Device " << device.getName() << " is On";
+        output << currentTime.formato() << " Device " << device.getName() << " is On";
         //Check if there's Power Overload
         if(powerOverload()){
             device.turnOff(currentTime);
             currentPower -= device.getPower();
-            output << "\n" + currentTime.toString() << " Device " + device.getName() + " is Turned Off";
+            output << "\n" + currentTime.formato() << " Device " + device.getName() + " is Turned Off";
             removeActiveDevice(device);
         }
         return output.str();
@@ -140,7 +140,7 @@ string HomeSystem::resetTimers(){
     for(Device device : devices){
         device.removeTimer();
     }
-    return "Rimoved All the Devices' Timers";
+    return "Removed All the Devices' Timers";
 }
 
 string HomeSystem::resetAll(){   
