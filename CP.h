@@ -5,7 +5,7 @@
 
 //classe derivata che gestisce i dispositivi a Ciclo Prefissato
 class CP : public Device{
-    Clock cycleDuration;
+    Time cycleDuration;
 
     public:
     CP(Id id, const std::string& n);
