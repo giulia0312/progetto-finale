@@ -15,15 +15,16 @@ private:
     // Verifica se l'orario fornito è nel futuro rispetto a quello corrente
     bool isFutureTime(int h, int min) const;
 
-    // Restituisce l'orario in formato stringa [HH:MM]
-    std::string formato(int h, int min) const;
-
 public:
     // Costruttore
     Time();
 
+    // Restituisce l'orario in formato stringa [HH:MM]
+    std::string formato(int h, int min) const;
+
     // Restituisce l'orario corrente in formato stringa
     std::string getCurrentTime() const;
+
     // Reimposta l'orario a 00:00
     void reset();
 };
