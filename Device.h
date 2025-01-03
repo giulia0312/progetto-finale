@@ -1,14 +1,14 @@
 #ifndef DEVICE_H
 #define DEVICE_H
 
-#include "Clock.h"
+#include "Time.h"
 
 #include <string>
 
 //classe base che gestisce i dispositivi
 class Device{
     bool isOn;
-    Clock startTime;
+    Time startTime;
 
     protected:
     std::string name;
