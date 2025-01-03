@@ -10,10 +10,10 @@ int main(){
     std::cout << d.getEnergy() << std::endl;    //"1.5"
 
     d.setStartTime(Clock(7, 30));
-    d.on();
+    d.turnOn();
     std::cout << d.is_on() << std::endl;    //1
     d.setStopTime(Clock(11, 0));
-    d.off();
+    d.turnOff();
     std::cout << d.is_on() << std::endl;    //0
 
     return 0;
