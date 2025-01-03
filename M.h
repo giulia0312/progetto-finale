@@ -10,7 +10,7 @@ class M : public Device{
     public:
     M(Id id, const std::string& n);
     
-    void setStopTime(Clock t);
+    void setStopTime(TIme t);
 
     void removeTimer();
 
