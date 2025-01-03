@@ -1,4 +1,7 @@
 #include "HomeSystem.h"         //Errore perché manca CLASSE DEVICE, effettivamente senza quella non va un gazzo
+#include "CP.h"
+#include "M.h"
+#include "Time.h"
 #include <iostream>
 #include <sstream>
 #include <string>
@@ -17,6 +20,8 @@ HomeSystem::HomeSystem(const float maxPower)
     : POWER{maxPower} 
     
 {
+    //costruisco tutti i dispositivi
+    CP::CP(Device::Id , "");
     currentPower = 0;
 }
 
