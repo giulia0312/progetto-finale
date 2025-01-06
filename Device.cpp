@@ -14,7 +14,7 @@ double Device::getEnergy(){
     return energy;
 }
 
-void Device::setStartTime(Clock t){
+void Device::setStartTime(Time t){
     startTime = t;
 }
 
@@ -28,8 +28,13 @@ bool Device::is_on(){
     return isOn;
 }
 
-/*
-std::string showStatus(std::string& n){
-    std::string s = "Il dispositivo " + n + " ha consumato " + std::to_string(getEnergy());
+bool isValid(std::string& name){
+    if(
+        name == "Lavatrice" || name == "Lavastoviglie" || name == "Tapparelle" ||
+        name == "Microonde" || name == "Asciugatrice" || name == "Televisore" ||
+        name == "Fotovoltaico" || name == "Termostato" || name == "Scaldabagno" ||
+        name == "Frigorifero"
+    )
+        return true;
+    return false;
 }
-*/

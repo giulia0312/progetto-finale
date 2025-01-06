@@ -5,43 +5,56 @@
 
 #include <string>
 
-//classe base che gestisce i dispositivi
-class Device{
+// classe base che gestisce i dispositivi
+class Device
+{
     bool isOn;
     Time startTime;
 
-    protected:
+protected:
     std::string name;
     std::string ID;
     double energy;
 
-    public:
-    //lista dei possibili ID per i dispositivi
-    enum class Id {FV, TS, SB, FR, LT, LS, TP, FM, AS, TV};
-    
+public:
+    // lista dei possibili ID per i dispositivi
+    enum class Id
+    {
+        FV,
+        TS,
+        SB,
+        FR,
+        LT,
+        LS,
+        TP,
+        FM,
+        AS,
+        TV
+    };
+
     Device() = delete;
-    //Costruttore dispositivo generico che richiede il nome del dispositivo
+    // Costruttore dispositivo generico che richiede il nome del dispositivo
     Device(Id id, const std::string& n);
 
     std::string getName();
     std::string getID();
     double getEnergy();
 
-    void setStartTime(Clock t);
+    void setStartTime(Time t);
 
-    virtual void removeTimer() = 0;
+    virtual void removeTimer();
 
-    //imposta il dispositivo su "acceso"
+    // imposta il dispositivo su "acceso"
     void turnOn();
-    //imposta il dispositivo su "spento"
+    // imposta il dispositivo su "spento"
     void turnOff();
-    //controlla se il dispositivo è acceso o spento
+    // controlla se il dispositivo è acceso o spento
     bool is_on();
-    //restituisce true se il dispositivo è Manuale, false se a Ciclo Prefissato
-    virtual bool isM() = 0;
-
-    //mostra la produzione/consumo energetico di uno specifico dispositivo, dato il nome
-    //std::string showStatus(std::string& n);
+    // restituisce true se il dispositivo è Manuale, false se a Ciclo Prefissato
+    virtual bool isM();
 };
 
-#endif //DEVICE_H
+//restituisce true se il nome del dispositivo esiste
+bool isValid(std::string& name);
+
+#endif // DEVICE_H
