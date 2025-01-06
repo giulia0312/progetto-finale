@@ -1,4 +1,5 @@
-#include "HomeSystem.h"         //Errore perché manca CLASSE DEVICE, effettivamente senza quella non va un gazzo
+#include "HomeSystem.h"        
+#include "Device.h"
 #include "CP.h"
 #include "M.h"
 #include "Time.h"
@@ -7,30 +8,32 @@
 #include <string>
 #include <stdexcept>
 #include <cmath>
+#include <vector>
 
 using namespace std;
 
-//** CLASSE EXCEPTION **, se necessaria per lanciare qualche eccezione particolare
+// ** CLASSE EXCEPTION **, se necessaria per lanciare qualche eccezione particolare
 
-//** CLASSE HOMESYSTEM **
+// ** CLASSE HOMESYSTEM **
 
 /*Inizializzazione del Costruttore, si mette il limite massimo di potenza che si può asssorbire
 rete, fornito in fase di inizializzazione del sistema, pari a 3,5 kW*/
 HomeSystem::HomeSystem(const float maxPower)
     : POWER{maxPower} 
-{
-    //costruisco tutti i dispositivi
-    devices.push_back(CP::CP(Device::Id LT, "Lavatrice"));    //Lavatrice
-    devices.push_back(CP::CP(Device::Id LS, "Lavastoviglie"));    //Lavastoviglie
-    devices.push_back(CP::CP(Device::Id TP, "Tapparelle"));    //Tapparelle
-    devices.push_back(CP::CP(Device::Id FM, "Microonde"));    //Forno a microonde
-    devices.push_back(CP::CP(Device::Id AS, "Asciugatrice"));    //Asciugatrice
-    devices.push_back(CP::CP(Device::Id TV, "Televisore"));    //Televisore
-    devices.push_back(M::M(Device::Id FV, "Fotovoltaico"));    //Impianto fotovoltaico
-    devices.push_back(M::M(Device::Id TS, "Termostato"));    //Pompa di calora + Termostato
-    devices.push_back(M::M(Device::Id SB, "Scaldabagno"));    //Scaldabagno
-    devices.push_back(M::M(Device::Id FR, "Frigorifero"));    //Frigorifero
     
+{
+    //Costruzione di tutti i dispositivi
+    devices.push_back(Device(Device::Id::AS, "Asciugatrice"));                          //Asciugatrice
+    devices.push_back(Device(Device::Id::FV, "Fotovoltaico"));                          //Impianto fotovoltaico
+    devices.push_back(Device(Device::Id::FR, "Frigorifero"));                           //Frigorifero
+    devices.push_back(Device(Device::Id::LT, "Lavatrice"));                             //Lavatrice
+    devices.push_back(Device(Device::Id::LS, "Lavastoviglie"));                         //Lavastoviglie
+    devices.push_back(Device(Device::Id::FM, "Microonde"));                             //Forno a microonde
+    devices.push_back(Device(Device::Id::TS, "Pompa di calore con termostato"));        //Pompa di calora + Termostato
+    devices.push_back(Device(Device::Id::SB, "Scaldabagno"));                           //Scaldabagno
+    devices.push_back(Device(Device::Id::TP, "Tapparelle"));                            //Tapparelle
+    devices.push_back(Device(Device::Id::TV, "Televisore"));                            //Televisore
+
     currentPower = 0;
 }
 
@@ -38,149 +41,153 @@ string HomeSystem::setOn(string name){
     try{
         ostringstream output;
         Device device = find(name);
-        if(device.isActive()){
-            return "The Device " + device.getName() + " is already On!";
+        if(device.is_on()){
+            return "Il dispositivo " + device.getName() + " è già acceso!";
         }
-        device.turnOn(currentTime);
+        device.turnOn();
         currentPower += device.getPower();
         activeDevices.push_back(device);
-        output << currentTime.formato() << " Device " << device.getName() << " is On";
+        output << currentTime.getCurrentTime() << "Il dispositivo " << device.getName() << " è acceso"; //ora e minuto dentro formato ???????
         //Check if there's Power Overload
-        if(powerOverload()){
-            device.turnOff(currentTime);
+        if(powerOverload()){ 
+            device.turnOff();
             currentPower -= device.getPower();
-            output << "\n" + currentTime.formato() << " Device " + device.getName() + " is Turned Off";
+            output << "\n" + currentTime.getCurrentTime() << "Il dispositivo " + device.getName() + " è stato spento";
             removeActiveDevice(device);
         }
         return output.str();
     }
     catch(const exception& e){
-        return "Device Not Found! Please Check the Name";
+        return "Dispositivo non trovato! Inserire il nome corretto";
     }
 }
 
 string HomeSystem::setOff(string name){
     try{
         Device device = find(name);
-        if(!device.isActive()){
-            return "The Device " + device.getName() + " is already Off!";
+        if(!device.is_on()){
+            return "Il dispositivo " + device.getName() + " è già spento!";
         }
-        device.turnOff(currentTime);
+        device.turnOff();
         currentPower -= device.getPower();
         removeActiveDevice(device); //removes a from activeDevices
-        return currentTime.toString() + " Device " + device.getName() + " is Off";
+        return currentTime.getCurrentTime() + "Il dispositivo " + device.getName() + " è spento";
     }
     catch(const exception& e){
-        return "Device Not Found! Please Check the Name";
+        return "Dispositivo non trovato! Inserire il nome corretto";
     }
 }
                         
 string HomeSystem::show(){
-    string out;
+    ostringstream output;
     float energyAbsorbed = 0.0;
     float eneryConsumed = 0.0;
-    for(Device device : devices){
-        out += device.showStatus() << "\n"; //Adds the device's status
-        if(device.getTotalPower() < 0)
-            eneryConsumed += device.getTotalPower();
-        else
-            energyAbsorbed += device.getTotalPower();
-        }
 
-    out += "The System has produced till now: " + to_string(energyAbsorbed) + " kW\n";
-    out += "The System has consumed till now: " + to_string(eneryConsumed) + " kW\n";
+    for(Device device : devices){
+        output << "Dispositivo: " << device.getName() + " ";
+        output << "Stato: "  << (device.is_on() ? "Attivo" : "Inattivo") << " ";
+        output << "Potenza: " << to_string(device.getPower()) << " kW";
+        if(getTotalPower() < 0)
+            eneryConsumed += getTotalPower();
+        else
+            energyAbsorbed += getTotalPower();
+        }
+    output << "\nIl sistema ha prodotto fino ad adesso: " << to_string(energyAbsorbed) << " kW";
+    output << "\nIl sistema ha consumato fino ad adesso: " << to_string(eneryConsumed) << " kW\n";
+
+    return output.str();
 }                    
             
 string HomeSystem::show(string name){
     try{
         Device device = find(name);
-        return device.showStatus();
+        ostringstream output;
+        output << "Dispositivo: " << device.getName() << " ";
+        output << "Stato: " << (device.is_on() ? "Active" : "Inactive") << " ";
+        output << "Potenza: " << device.getPower() << " kW";
+        return output.str();
     }
-    catch(const std::exception& e) {
-        return "Device Not Found! Please Check the Name";
+    catch(const exception& e) {
+        return "Dispositivo non trovato! Inserire il nome corretto";
     }
 }
 
-string setTime(Time goToTime){ //??
+string setTime(Time goToTime){ //?????????????
 
 }
 
-string HomeSystem::setDeviceSchedule(string name, Time startTime, Time stopTime){ //MOLTO UNA BOZZA, SOLO IDEA
+string HomeSystem::setDeviceSchedule(string name, Time startTime, Time stopTime){ //DA CONTROLLARE LA FUNZIONE, NON SONO SICURA
     try {
-        // Trova il dispositivo per riferimento
-        Device device = find(name);
-
-        // Imposta l'orario di accensione
-        device.setStartTime(startTime);
+        Device device = find(name);         // Trova il dispositivo per riferimento
+        device.setStartTime(startTime);     // Imposta l'orario di accensione
 
         std::ostringstream output;
-        output << "Start time set for Device \"" << device.getName() << "\" at " << startTime.toString();
+        output << "L'orario di inizio impostato per il dispositivo \"" << device.getName() << "\" è alle " << startTime.getTime(); 
 
-        // Se è fornito un orario di spegnimento, verifica il tipo del dispositivo
-        if (stopTime.has_value()) {
-            if (isM(device)) { // Controlla se è un dispositivo manuale
-                device.setStopTime(stopTime.value());
-                output << " and Stop time at " << stopTime.value().toString();
-            } else {
-                return "Error: Stop time is only available for manual devices!";
-            }
+        if (device.isM()) {     // Controlla se è un dispositivo manuale
+            device.setStopTime(stopTime);
+            output << " e lo stop time è alle  " << stopTime.getTime(); //funzione getter del tempo senza richiedere dei parametri
+        } else {
+            return "Errore: Il dispositivo inserito non è tra quelli Manual!";
         }
-
         return output.str();
-    } catch (const std::exception& e) {
-        return "Error: Device \"" + name + "\" not found! Please check the name.";
     }
+    catch (const invalid_argument& e) {
+        return "Dispositivo non trovato! Inserire il nome corretto" + string(e.what());
+    }
+
 }
 
 string HomeSystem::remove(string name){
     try {
             Device device = find(name);
             device.removeTimer();
-                return "Timer removed from " + device.getName();
+                return "Timer rimosso da " + device.getName();
     }
-    catch (const std::exception& e) {
-        return "Device Not Found! Please Check the Name";
+    catch (const exception& e) {
+        return "Dispositivo non trovato! Inserire il nome corretto";
     }
 }
 
 string HomeSystem::resetTime(){
     currentTime.reset();
     for(Device device : devices){
-        //DA FARE
+            device.turnOff();
+            device.resetTotalPower();
     }
+    return "L'ora del sistema è stata riportata a 00:00, e tutti i dispositivi sono stati riportati al loro stato iniziale";
 }
 
 string HomeSystem::resetTimers(){
     for(Device device : devices){
         device.removeTimer();
     }
-    return "Removed All the Devices' Timers";
+    return "Tutti i timer dei dispositivi sono stati rimossi!";
 }
 
-string HomeSystem::resetAll(){   
-        currentTime.reset();
-    for (Device device : devices) {
-        device.get().turnOff();
-    }
-    return "All devices have been reset!";
+string HomeSystem::resetAll(){ 
+    resetTime();
+    resetTimers();
+
+    return "Tutti i dispositivi sono stati resettati!";
 }
 
-//**FUNZIONI AUSILIARIE**
+// **FUNZIONI AUSILIARIE**
 //Returns the device if i put the name as input
-Device HomeSystem::find(string name){     //ritorna un oggeto di tipo device
+Device HomeSystem::find(string name){     //ritorna un oggetto di tipo device
     for(Device device : devices){
         if(device.getName() == name){
             return device;
         }
     }
-    throw runtime_error("Device not found!");
+    throw runtime_error("Dispositivo non trovato");
 }
 
 //Calculates the Total Power
 float HomeSystem::getTotalPower(){
     float totalPower = 0.0;
     for (Device device : devices) {
-        if (device.isActive()) {
+        if (device.is_on()) {
             totalPower += device.getPower();
         }
     }
@@ -199,11 +206,3 @@ void HomeSystem::removeActiveDevice(Device device) {
         }
     }
 }
-
-
-/*bool HomeSystem::isM(const Device& a){
-    return dynamic_cast<const ManualDevice*>(&a) != nullptr; //non so come sia scritto nella classe Manual, da true se a è un oggetto manual, sennò false
-}
-/*bool HomeSystem::isM(const Device& a) const {
-    return a.getType() == Device::DeviceType::Manual;
-}*/
