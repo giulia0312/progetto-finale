@@ -82,3 +82,25 @@ void Time::setTime(int h, int min) {
     minuti = min;
     currentTime = formato(ora, minuti);
 }
+
+
+std::string part1, part2;
+     int h, m;
+    if(str.lenght()==5){
+        char str[]=str;
+        if (isdigit(str[0]) && isdigit(str[1]) && isdigit(str[3]) && isdigit(str[4])){
+            p1 = str.substr(0, 2);
+            p2= str.substr(3, 2);
+            std::stringstream ss1(p1);
+            std::stringstream ss2(p2);
+            ss1 >> h;
+            ss2 >> m;
+            checkTime(h,m);
+        }
+        else
+            std::cout << "Formato orario errato" << std::endl;
+    }
+    else
+        std::cout << "La stringa non ha la lunghezza corretta" << std::endl;
+}
+
