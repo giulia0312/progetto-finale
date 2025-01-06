@@ -1,13 +1,25 @@
 #include "HomeSystem.h"
 
 #include <iostream>
-#include <ios>
-//#include <ifstream>
+#include <sstream>
 
+//FUNZIONI AUSILIARIE
+//restituisce un vettore con le parole della frase data come parametro
+std::vector<std::string> wordSeparator(std::string in){
+    std::istringstream stream(in);  //flusso da stringa
+    std::vector<std::string> v; //per contentere le parole lette
+
+    std::string word;
+    while(stream >> word){  //usa ws come delimiter
+        v.push_back(word);
+    }
+
+    return v;
+}
 
 int main(){
     HomeSystem hs(3.5);
-    std::cout << "Questo programma gestisce il tuo sistema domotico. \n";
+    std::cout << "Questo programma gestisce il tuo sistema domotico.\n";
 
     std::string input;
     while(true){
@@ -32,33 +44,40 @@ int main(){
             break;
         }
         else if(input.compare(0, 3, "set")){
-            //salva la seconda, la terza (ed eventualmente la quarta) parola del comando
-            ifstream i = input;
-            char c;
-            int wordCount = 0;
-            std::string word;
+            std::vector<std::string> words = wordSeparator(input);
             std::string deviceName;
-            std::string word3;
-            std::string word4;
-            while(i.get(c)){
-                if(c == ' '){
-                    if(wordCount == 1)
-                        deviceName = word;
-                    else if(wordCount == 2)
-                        word3 = word;
-                    else if(wordCount == 3)
-                        word4 = word;
-                    word.clear();
-                    wordCount++;
-                }
-                else if(c == '\n')  //fine ciclo
-                    break;
-                else{
-                    word += c;  //continua a formare la parola
-                }
+            std::string command3;
+            std::string command4;
+
+            if(words.size() > 2 && words.size() < 5){
+                deviceName = words.at(1);
+                if(isValid(deviceName)){
+                    command3 = words.at(2); //salva la terza parola del comando
+                    if(command3 == "on"){
+                        hs.setOn(deviceName);
+                    }
+                    else if(command3 == "off"){
+                        hs.setOff(deviceName);
+                    }
+                    else if(checkFormat(command3)){
+                        if(words.size() == 3)   //start
+                            //setstarttime
+                        else{   //start e stop
+                            command4 = words.at(3); //salva la quarta parola del comando
+                            if(checkFormat(command4)){
+                                //setStartTime e stoptime...
+                            }
+                        }
+                    }
+                    else
+                        std::cout << "Il comando non esiste...";
+                } 
+                else
+                    std::cout << "Il dispositivo non esiste...";
             }
-            
-            
+            else{
+                std::cout << "Il comando non esiste...";
+            }
         }
         else if(input.compare(0, 2, "rm")){
 
