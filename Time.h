@@ -16,9 +16,9 @@ private:
     bool isFutureTime(int h, int min) const;
 
 public:
-    // Costruttori
+    // Costruttore
     Time();
-    Time(std::string s);
+    
     // Restituisce l'orario in formato stringa [HH:MM]
     std::string print(int h, int min) const;
 
