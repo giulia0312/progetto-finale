@@ -16,8 +16,7 @@ using namespace std;
 
 // ** CLASSE HOMESYSTEM **
 
-/*Inizializzazione del Costruttore, si mette il limite massimo di potenza che si può asssorbire
-rete, fornito in fase di inizializzazione del sistema, pari a 3,5 kW*/
+/*Inizializzazione del Costruttore, si mette il limite massimo di potenza che si può assorbire rete, fornito in fase di inizializzazione del sistema, pari a 3,5 kW*/
 HomeSystem::HomeSystem(const float maxPower)
     : POWER{maxPower} 
     
