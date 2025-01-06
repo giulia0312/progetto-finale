@@ -41,27 +41,6 @@ void Time::reset(){
     currentTime = formato(ora, minuti);
 }
 
-//bozza di bozza dell'ipotetico setTime
-
-// Imposta un nuovo orario e simula il programma giornaliero
-void Time::setTime(int h, int min) {
-
-    if (!checkTime(h, min)) {
-        throw std::invalid_argument("Orario non valido");
-    }
-    if (!isFutureTime(h, min)) {
-        throw std::invalid_argument("L'orario deve essere nel futuro");
-    }
-
-    // Simula il passaggio del tempo e aggiorna l'orario
-    simulateDay(h, min);        //non è stata implementata
-
-    // Aggiorna l'orario corrente
-    ora = h;
-    minuti = min;
-    currentTime = formato(ora, minuti);
-}
-
 //controlla se il formato Time è di tipo hh:mm
 bool Time::checkFormat(std::string orario){
     std::string part1, part2;
