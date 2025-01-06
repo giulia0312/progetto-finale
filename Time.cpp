@@ -1,12 +1,32 @@
-Time.cpp
-
-
 #include "Time.h"
 #include <string>
+#include <iostream>
+#include <sstream>
 
-// Costruttore
+// Costruttori
 Time::Time() : ora(0), minuti(0) {
     currentTime = formato(ora, minuti);
+}
+
+Time::Time(std::string str){
+     std::string part1, part2;
+     int h, m;
+    if(str.lenght()==5){
+        char str[]=str;
+        if (isdigit(str[0]) && isdigit(str[1]) && isdigit(str[3]) && isdigit(str[4])){
+            p1 = str.substr(0, 2);
+            p2= str.substr(3, 2);
+            std::stringstream ss1(p1);
+            std::stringstream ss2(p2);
+            ss1 >> h;
+            ss2 >> m;
+            checkTime(h,m);
+        }
+        else
+            std::cout << "Formato orario errato" << std::endl;
+    }
+    else
+        std::cout << "La stringa non ha la lunghezza corretta" << std::endl;
 }
 
 // Verifica la validità dell'orario
@@ -24,7 +44,7 @@ bool Time::isFutureTime(int h, int min) const {
 
 // Restituisce l'orario in formatto stringa
 //Sintassi dell'operatore ternario:condizione ? valore_se_true : valore_se_false;
-std::string Time::formato(int h, int min) const {
+std::string Time::print(int h, int min) const {
     std::string hour = (h < 10 ? "0" : "") + std::to_string(h);
     std::string minute = (min < 10 ? "0" : "") + std::to_string(min);
     return "[" + hour + ":" + minute + "]";
