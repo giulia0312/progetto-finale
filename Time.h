@@ -16,11 +16,11 @@ private:
     bool isFutureTime(int h, int min) const;
 
 public:
-    // Costruttore
+    // Costruttori
     Time();
-
+    Time(std::string s);
     // Restituisce l'orario in formato stringa [HH:MM]
-    std::string formato(int h, int min) const;
+    std::string print(int h, int min) const;
 
     // Restituisce l'orario corrente in formato stringa
     std::string getCurrentTime() const;
@@ -28,5 +28,8 @@ public:
     // Reimposta l'orario a 00:00
     void reset();
 };
+
+    //controlla se il formato Time è di tipo hh:mm
+    bool checkFormat(std::string orario);
 
 #endif //TIME_H
