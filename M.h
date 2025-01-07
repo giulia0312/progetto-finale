@@ -2,6 +2,7 @@
 #define M_H
 
 #include "Device.h"
+#include "Time.h"
 
 //classe derivata che gestisce i dispositivi Manuali
 class M : public Device{
@@ -10,7 +11,7 @@ class M : public Device{
     public:
     M(Id id, const std::string& n);
     
-    void setStopTime(TIme t);
+    std::string setStopTime(Time t);
 
     void removeTimer();
 
