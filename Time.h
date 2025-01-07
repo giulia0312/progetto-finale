@@ -9,9 +9,6 @@ private:
     int minuti;                  // Minuti attuali
     std::string currentTime;     // Orario corrente in formato stringa
 
-    // Verifica la validità dell'orario (range 00:00 - 23:59)
-    bool checkTime(int h, int min) const;
-
     // Verifica se l'orario fornito è nel futuro rispetto a quello corrente
     bool isFutureTime(int h, int min) const;
 
@@ -28,6 +25,9 @@ public:
     // Reimposta l'orario a 00:00
     void reset();
 };
+
+    // Verifica la validità dell'orario (range 00:00 - 23:59)
+    bool checkTime(int h, int min);
 
     //controlla se il formato Time è di tipo hh:mm
     bool checkFormat(std::string orario);
