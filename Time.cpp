@@ -16,9 +16,10 @@ Time::Time(int h, int m){
 Time::Time(std::string orario){
     int h,m;
     std::string part1, part2;
-    char str[]=orario;
-    p1 = str.substr(0, 2);
-    p2 = str.substr(3, 2);       
+    char cstr[5];
+    std::strcpy (cstr, orario.c_str()); //cstr contiene una copia di orario in versione C-string
+    p1 = cstr.substr(0, 2);
+    p2 = cstr.substr(3, 2);       
     std::stringstream ss1(p1);
     std::stringstream ss2(p2);
     ss1 >> h;
@@ -69,16 +70,17 @@ int Time::toInt(){
 bool checkFormat(std::string orario){
     std::string part1, part2;
     int h, m;
-    if(orario.lenght()==5){
-        char str[]=orario;
-        if (isdigit(str[0]) && isdigit(str[1]) && str[2]==':' && isdigit(str[3]) && isdigit(str[4])){
-            p1 = str.substr(0, 2);
-            p2 = str.substr(3, 2);
+    if(orario.length()==5){
+        char cstr[5];
+        std::strcpy (cstr, orario.c_str()); //cstr contiene una copia di orario in versione C-string
+        if (isdigit(cstr[0]) && isdigit(cstr[1]) && cstr[2]==':' && isdigit(cstr[3]) && isdigit(cstr[4])){
+            p1 = cstr.substr(0, 2);
+            p2 = cstr.substr(3, 2);
             std::stringstream ss1(p1);
             std::stringstream ss2(p2);
             ss1 >> h;
             ss2 >> m;
-           checkTime(h,m);
+            checkTime(h,m);
             return true;
         }
         else{
