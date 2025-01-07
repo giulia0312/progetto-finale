@@ -10,11 +10,11 @@ std::string Device::getName(){
 std::string Device::getID(){
     return ID;
 }
-double Device::getEnergy(){
+float Device::getPower(){
     return energy;
 }
 
-void Device::setStartTime(Time t){
+std::string Device::setStartTime(Time t){
     startTime = t;
 }
 
