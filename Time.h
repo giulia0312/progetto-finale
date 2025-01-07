@@ -26,6 +26,9 @@ public:
 
     // Reimposta l'orario a 00:00
     void reset();
+
+    //trasforma le ore e i minuti in una somma di minuti
+    int toInt();
 };
 
     // Verifica la validità dell'orario (range 00:00 - 23:59)
