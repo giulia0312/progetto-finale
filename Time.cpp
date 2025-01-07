@@ -9,7 +9,7 @@ Time::Time() : ora(0), minuti(0) {
 }
 
 // Verifica la validità dell'orario
-bool Time::checkTime(int h, int min) const {
+bool checkTime(int h, int min) {
     return (h >= 0 && h < 24) && (min >= 0 && min < 60); // basta un false perchè dia errore
 }
 
@@ -38,7 +38,7 @@ std::string Time::getCurrentTime() const {
 void Time::reset(){
     ora=0; 
     minuti=0;
-    currentTime = print(ora, minuti);
+    currentTime = formato(ora, minuti);
 }
 
 //controlla se il formato Time è di tipo hh:mm
@@ -54,7 +54,7 @@ bool checkFormat(std::string orario){
             std::stringstream ss2(p2);
             ss1 >> h;
             ss2 >> m;
-            checkTime(h,m);
+           checkTime(h,m);
             return true;
         }
         else{
