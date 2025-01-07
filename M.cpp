@@ -23,7 +23,7 @@ M::M(Id id, const std::string& n) : Device(id, n) {
         throw std::invalid_argument("Il dispositivo non è disponibile.");
 }
 
-void M::setStopTime(Clock t){
+std::string M::setStopTime(Time t){
     stopTime = t;
 }
 
