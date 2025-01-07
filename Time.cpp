@@ -42,14 +42,14 @@ void Time::reset(){
 }
 
 //controlla se il formato Time è di tipo hh:mm
-bool Time::checkFormat(std::string orario){
+bool checkFormat(std::string orario){
     std::string part1, part2;
      int h, m;
-    if(str.lenght()==5){
-        char str[]=str;
-        if (isdigit(str[0]) && isdigit(str[1]) && isdigit(str[3]) && isdigit(str[4])){
-            p1 = str.substr(0, 2);
-            p2= str.substr(3, 2);
+    if(orario.lenght()==5){
+        char orario[]=orario;
+        if (isdigit(orario[0]) && isdigit(orario[1]) && isdigit(orario[3]) && isdigit(orario[4])){
+            p1 = orario.substr(0, 2);
+            p2 = orario.substr(3, 2);
             std::stringstream ss1(p1);
             std::stringstream ss2(p2);
             ss1 >> h;
