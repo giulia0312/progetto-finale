@@ -60,6 +60,11 @@ void Time::reset(){
     currentTime = formato(ora, minuti);
 }
 
+//dati ora e minuto trasformo il tutto in una somma di minuti
+int Time::toInt(){
+    return ora*60 + minuti;    
+}
+
 //controlla se il formato Time è di tipo hh:mm
 bool checkFormat(std::string orario){
     std::string part1, part2;
