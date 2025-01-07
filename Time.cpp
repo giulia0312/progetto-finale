@@ -38,7 +38,7 @@ std::string Time::getCurrentTime() const {
 void Time::reset(){
     ora=0; 
     minuti=0;
-    currentTime = formato(ora, minuti);
+    currentTime = print(ora, minuti);
 }
 
 //controlla se il formato Time è di tipo hh:mm
