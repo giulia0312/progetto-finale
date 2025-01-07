@@ -3,7 +3,7 @@
 
 #include "Device.h"
 #include "CP.h"
-#include "Manual.h"
+#include "M.h"
 #include "Time.h"
 
 #include <vector>
@@ -17,25 +17,24 @@ class HomeSystem {
 
       std::vector<Device> devices;
       std::vector<Device> activeDevices;
-      const float POWER;                  //float 32 bit, un po' più efficiente di double che ne occupa 64
-      float currentPower;                 //tiene conto della potenza usata ogni volta che si attiva un elettrodomestico                   DA TRADURRE
+      const float POWER;                  //potenza del sistema di 3,5 kW
+      float currentPower;                 //tiene conto della potenza usata ogni volta che si attiva un elettrodomestico
       Time currentTime;                   //Tiene conto del tempo attuale 
 
       Device find(std::string name);
       float getTotalPower();
       bool powerOverload();
       void removeActiveDevice(Device device);
-      bool isM(Device device);
 
 
       public:
-            //Constructor
+            //Costruttore
             HomeSystem(const float power);
 
-            //Turns on the device, both CP and M
+            //Accende il dispositivo, sia CP che M
             std::string setOn(std::string name); 
 
-            //Turns off the device
+            //Spegne il dispositivo, sia Cp che M
             std::string setOff(std::string name);
                         
             //Shows the list of all the devices, active and inactive, with the production/energy consumption of each from 00:00 to the moment of sending the command
@@ -44,13 +43,10 @@ class HomeSystem {
             //Shows production/energy consumption of a specific device
             std::string show(std::string name);
 
-            //It goes to a specific time of the day
+            //Funzione che va a una specifica ora del giorno
             std::string setTime(Time goToTime);
 
-            //Sets the starting and the shutdown time only for CP devices
-            std::string setDeviceSchedule(std::string name, Time start);
-
-            //Sets the starting and the shutdown time only for M devices
+            //Imposta l'orario di accensione e spegnimento solo per i dispositivi M
             std::string setDeviceSchedule(std::string name, Time start, Time stop);
             
             //Removes the timer associated to the device
@@ -74,8 +70,8 @@ class HomeSystem {
             //Removes a Device from the list of Active Devices, once turned off
             void HomeSystem::removeActiveDevice(Device device);
             
-            //Checks if a Device is Manual
-            bool HomeSystem::isM(const Device device);
+            //Mostra lo stato di un dispositivo
+            string HomeSystem::showStatus(string name);
 
             /*PER CLASSE DEVICE MI SERVIREBBE IMPLEMETNATAT QUESTA FUNZIONE removeTimer()
             che mi rimuove tutti i timer associati a un dispositivo
@@ -92,7 +88,7 @@ class HomeSystem {
             }
             così posso usarlo per remove
 
-            e una funzione ShowStatus() che ritorna il nome di un Device, se è attivo o no, e la potenza del device
+            e una funzione ShowStatus() che ritorna il nome di un Device, se è attivo o no, e la potenza
 };
 */
 };
