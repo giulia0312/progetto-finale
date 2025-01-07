@@ -49,9 +49,10 @@ int main(){
             std::string command3;
             std::string command4;
 
-            if(words.size() > 2 && words.size() < 5){
+            if(words.at(0) == "set" && words.size() > 2 && words.size() < 5){
                 deviceName = words.at(1);
                 if(isValid(deviceName)){
+                    Device d = hs.find(deviceName);
                     command3 = words.at(2); //salva la terza parola del comando
                     if(command3 == "on"){
                         hs.setOn(deviceName);
@@ -60,12 +61,15 @@ int main(){
                         hs.setOff(deviceName);
                     }
                     else if(checkFormat(command3)){
-                        if(words.size() == 3)   //start
-                            //setstarttime
-                        else{   //start e stop
+                        if(words.size() == 3){   //start
+
+                            //d.setStartTime(START);
+                        }
+                        else{   //start + stop
                             command4 = words.at(3); //salva la quarta parola del comando
                             if(checkFormat(command4)){
-                                //setStartTime e stoptime...
+                                //d.setStartTime(START);
+                                //d.setStopTime(STOP);
                             }
                         }
                     }
@@ -80,7 +84,20 @@ int main(){
             }
         }
         else if(input.compare(0, 2, "rm")){
+            std::vector<std::string> words = wordSeparator(input);
+            std::string deviceName;
 
+            if(words.at(0) == "rm" && words.size() == 2){
+                deviceName = words.at(1);
+                if(isValid(deviceName)){
+                    hs.remove(deviceName);
+                }
+                else
+                    std::cout << "Il dispositivo non esiste...";
+            }
+            else{
+                std::cout << "Il comando non esiste...";
+            }
         }
         else if(input.compare(0, 4, "show")){
 
