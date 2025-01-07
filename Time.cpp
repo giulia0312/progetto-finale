@@ -16,10 +16,10 @@ Time::Time(int h, int m){
 Time::Time(std::string orario){
     int h,m;
     std::string part1, part2;
-    char cstr[5];
-    std::strcpy (cstr, orario.c_str()); //cstr contiene una copia di orario in versione C-string
-    p1 = cstr.substr(0, 2);
-    p2 = cstr.substr(3, 2);       
+    char str[5];
+    std::strcpy (str, orario.c_str()); //str contiene una copia di orario in versione C-string
+    p1 = str.substr(0, 2);
+    p2 = str.substr(3, 2);       
     std::stringstream ss1(p1);
     std::stringstream ss2(p2);
     ss1 >> h;
@@ -71,11 +71,11 @@ bool checkFormat(std::string orario){
     std::string part1, part2;
     int h, m;
     if(orario.length()==5){
-        char cstr[5];
-        std::strcpy (cstr, orario.c_str()); //cstr contiene una copia di orario in versione C-string
-        if (isdigit(cstr[0]) && isdigit(cstr[1]) && cstr[2]==':' && isdigit(cstr[3]) && isdigit(cstr[4])){
-            p1 = cstr.substr(0, 2);
-            p2 = cstr.substr(3, 2);
+        char str[5];
+        std::strcpy (str, orario.c_str()); //str contiene una copia di orario in versione C-string
+        if (isdigit(str[0]) && isdigit(str[1]) && str[2]==':' && isdigit(str[3]) && isdigit(str[4])){
+            p1 = str.substr(0, 2);
+            p2 = str.substr(3, 2);
             std::stringstream ss1(p1);
             std::stringstream ss2(p2);
             ss1 >> h;
