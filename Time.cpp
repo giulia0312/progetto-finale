@@ -10,7 +10,7 @@ Time::Time() : ora(0), minuti(0) {
 
 Time::Time(int h, int m){
     ora=h;
-    min=m;
+    minuti=m;
 }
 
 Time::Time(std::string orario){
@@ -24,7 +24,7 @@ Time::Time(std::string orario){
     ss1 >> h;
     ss2 >> m;
     ora=h;
-    min=m;    
+    minuti=m;    
 }
 
 // Verifica la validità dell'orario
