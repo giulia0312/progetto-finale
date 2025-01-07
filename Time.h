@@ -16,6 +16,7 @@ public:
     // Costruttore
     Time();
     Time(int h, int m);
+    Time(std::string orario);
     
     // Restituisce l'orario in formato stringa [HH:MM]
     std::string print(int h, int min) const;
