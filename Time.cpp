@@ -5,7 +5,7 @@
 
 // Costruttore
 Time::Time() : ora(0), minuti(0) {
-    currentTime = formato(ora, minuti);
+    currentTime = print(ora, minuti);
 }
 
 // Verifica la validità dell'orario
@@ -21,7 +21,7 @@ bool Time::isFutureTime(int h, int min) const {
     return false;
 }
 
-// Restituisce l'orario in formatto stringa
+// Restituisce l'orario in formato stringa
 //Sintassi dell'operatore ternario:condizione ? valore_se_true : valore_se_false;
 std::string Time::print(int h, int min) const {
     std::string hour = (h < 10 ? "0" : "") + std::to_string(h);
