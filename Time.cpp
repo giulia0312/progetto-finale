@@ -8,6 +8,11 @@ Time::Time() : ora(0), minuti(0) {
     currentTime = print(ora, minuti);
 }
 
+Time::Time(int h, int m){
+    ora=h;
+    min=m;
+}
+
 // Verifica la validità dell'orario
 bool checkTime(int h, int min) {
     return (h >= 0 && h < 24) && (min >= 0 && min < 60); // basta un false perchè dia errore
