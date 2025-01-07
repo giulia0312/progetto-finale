@@ -52,7 +52,7 @@ bool checkFormat(std::string orario){
      int h, m;
     if(orario.lenght()==5){
         char str[]=orario;
-        if (isdigit(str[0]) && isdigit(str[1]) && isdigit(str[3]) && isdigit(str[4])){
+        if (isdigit(str[0]) && isdigit(str[1]) && str[2]==':' && isdigit(str[3]) && isdigit(str[4])){
             p1 = str.substr(0, 2);
             p2 = str.substr(3, 2);
             std::stringstream ss1(p1);
