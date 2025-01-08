@@ -15,7 +15,7 @@ Time::Time(int h, int m){
 
 Time::Time(std::string orario){
     int h,m;
-    std::string part1, part2;
+    std::string p1, p2;
     p1 = orario.substr(0, 2);
     p2 = orario.substr(3, 2);       
     std::stringstream ss1(p1);
