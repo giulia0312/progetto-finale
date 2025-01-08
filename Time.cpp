@@ -16,16 +16,32 @@ Time::Time(int h, int m){
 Time::Time(std::string orario){
     int h,m;
     std::string part1, part2;
-    char str[6];
-    std::strcpy (str, orario.c_str()); //str contiene una copia di orario in versione C-string
-    p1 = str.substr(0, 2);
-    p2 = str.substr(3, 2);       
+    p1 = orario.substr(0, 2);
+    p2 = orario.substr(3, 2);       
     std::stringstream ss1(p1);
     std::stringstream ss2(p2);
     ss1 >> h;
     ss2 >> m;
     ora=h;
     minuti=m;    
+}
+
+
+Time::Time(std::string orario){
+    int h, m;
+    std::string p1, p2;
+    if (orario.length() == 5 && orario.at(2) == ':') {
+        if (isdigit(orario.at(0)) && isdigit(orario.at(1)) && isdigit(orario.at(3)) && isdigit(orario.at(4))) {
+            p1 = orario.substr(0, 2);
+            p2 = orario.substr(3, 2);       
+            std::stringstream ss1(p1);
+            std::stringstream ss2(p2);
+            ss1 >> h;
+            ss2 >> m;
+            ora = h;
+            minuti = m;    
+        }
+    }
 }
 
 
@@ -64,7 +80,7 @@ std::string Time::getCurrentTime() const {
 void Time::reset(){
     ora=0; 
     minuti=0;
-    currentTime = formato(ora, minuti);
+    currentTime = print(ora, minuti);
 }
 
 //dati ora e minuto trasformo il tutto in una somma di minuti
@@ -100,20 +116,17 @@ Time Time::operator+(const Time& orario) { //sarebbe da mettere const Time& orar
 //overload dell'operator -
 Time Time::operator-(const Time& orario) {
     //sottrarre i minuti totali da entrambi gli orari
-    int totalMinutes1 = this->toInt(); // Minuti totali dell'orario corrente (this)
-    int totalMinutes2 = orario.toInt(); // Minuti totali dell'orario passato come parametro
+    int totalMinutes1 = this->toInt(); //minuti totali dell'orario corrente (this)
+    int totalMinutes2 = orario.toInt(); //minuti totali dell'orario passato come parametro
 
-    //se la differenza è negativa faccio un cambio
-    if (totalMinutes1 < totalMinutes2) {
-        int cambio=totalMinutes1;
-        totalMinutes1=totalMinutes2;
-        totalMinutes2= cambio;
+    int difference = totalMinutes1 - totalMinutes2;
+    if (difference < 0) {
+        difference += 24 * 60;  //aggiungo 24 ore nel caso in cui la differenza fosse negativa
     }
     
-    int difference = totalMinutes1 - totalMinutes2;
     //calcolo delle nuove ore e minuti
-    int newOra = difference / 60;     // Nuove ore
-    int newMinuti = difference % 60;  // Nuovi minuti
+    int newOra = difference / 60;     //nuove ore
+    int newMinuti = difference % 60;  //nuovi minuti
 
     //restituiamo il risultato come un nuovo oggetto Time
     return Time(newOra, newMinuti);
@@ -121,7 +134,7 @@ Time Time::operator-(const Time& orario) {
 
 
 //verifica la validità dell'orario
-bool checkTime(int h, min) {
+bool checkTime(int h, int min) {
     return (h >= 0 && h < 24) && (min >= 0 && min < 60); //basta un false perchè dia errore
 }
 
@@ -129,12 +142,10 @@ bool checkTime(int h, min) {
 bool checkFormat(std::string orario){
     std::string p1, p2;
     int h, m;
-    if(orario.length()==5){
-        char str[6];
-        std::strcpy (str, orario.c_str()); //str contiene una copia di orario in versione C-string
-        if (isdigit(str[0]) && isdigit(str[1]) && str[2]==':' && isdigit(str[3]) && isdigit(str[4])){
-            p1 = str.substr(0, 2);
-            p2 = str.substr(3, 2);
+    if (orario.length() == 5 && orario.at(2) == ':') {
+        if (isdigit(orario.at(0)) && isdigit(orario.at(1)) && isdigit(orario.at(3)) && isdigit(orario.at(4))) {
+            p1 = orario.substr(0, 2);
+            p2 = orario.substr(3, 2);
             std::stringstream ss1(p1);
             std::stringstream ss2(p2);
             ss1 >> h;
