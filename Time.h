@@ -5,33 +5,37 @@
 
 class Time {
 private:
-    int ora;                     // Ore attuali
-    int minuti;                  // Minuti attuali
-    std::string currentTime;     // Orario corrente in formato stringa
+    int ora;                     //ore attuali
+    int minuti;                  //minuti attuali
+    std::string currentTime;     //orario corrente in formato stringa
 
-    // Verifica se l'orario fornito è nel futuro rispetto a quello corrente
+    //verifica se l'orario fornito è nel futuro rispetto a quello corrente
     bool isFutureTime(int h, int min) const;
 
 public:
-    // Costruttore
+    //costruttori
     Time();
     Time(int h, int m);
     Time(std::string orario);
     
-    // Restituisce l'orario in formato stringa [HH:MM]
+    //restituisce l'orario in formato stringa [HH:MM]
     std::string print(int h, int min) const;
 
-    // Restituisce l'orario corrente in formato stringa
+    //restituisce l'orario corrente in formato stringa
     std::string getCurrentTime() const;
 
-    // Reimposta l'orario a 00:00
+    //reimposta l'orario a 00:00
     void reset();
 
     //trasforma le ore e i minuti in una somma di minuti
     int toInt();
+
+    //overload delgli operatori + e -
+    Time operator+(Time& orario);
+    Time operator-(Time& orario);
 };
 
-    // Verifica la validità dell'orario (range 00:00 - 23:59)
+    //verifica la validità dell'orario (range 00:00 - 23:59)
     bool checkTime(int h, int min);
 
     //controlla se il formato Time è di tipo hh:mm
