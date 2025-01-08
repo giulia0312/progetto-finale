@@ -1,0 +1,84 @@
+#include "Time.h"
+#include <string>
+#include <iostream>
+#include <sstream>
+
+// Costruttore
+Time::Time() : ora(0), minuti(0) {
+    currentTime = print(ora, minuti);
+}
+
+Time::Time(int h, int m){
+    ora=h;
+    minuti=m;
+}
+
+Time::Time(std::string orario){
+    int h,m;
+    std::string part1, part2;
+    char str[]=orario;
+    p1 = str.substr(0, 2);
+    p2 = str.substr(3, 2);       
+    std::stringstream ss1(p1);
+    std::stringstream ss2(p2);
+    ss1 >> h;
+    ss2 >> m;
+    ora=h;
+    minuti=m;    
+}
+
+// Verifica la validità dell'orario
+bool checkTime(int h, int min) {
+    return (h >= 0 && h < 24) && (min >= 0 && min < 60); // basta un false perchè dia errore
+}
+
+// Verifica se l'orario è nel futuro
+bool Time::isFutureTime(int h, int min) const {
+    if (h > ora || (h == ora && min > minuti)) {
+        return true;
+    }
+    return false;
+}
+
+// Restituisce l'orario in formato stringa
+//Sintassi dell'operatore ternario:condizione ? valore_se_true : valore_se_false;
+std::string Time::print(int h, int min) const {
+    std::string hour = (h < 10 ? "0" : "") + std::to_string(h);
+    std::string minute = (min < 10 ? "0" : "") + std::to_string(min);
+    return "[" + hour + ":" + minute + "]";
+}
+
+// Restituisce l'orario attuale
+std::string Time::getCurrentTime() const {
+    return "[" + currentTime + "]" + " L'orario attuale è " + currentTime;
+}
+
+//controlla se il formato Time è di tipo hh:mm
+bool checkFormat(std::string orario){
+    std::string part1, part2;
+    int h, m;
+    if(orario.length()==5){
+        char str[5];
+        std::strcpy(str, orario.c_str()); //str contiene una copia di orario in versione C-string
+        if (isdigit(str[0]) && isdigit(str[1]) && str[2]==':' && isdigit(str[3]) && isdigit(str[4])){
+            p1 = str.substr(0, 2);
+            p2 = str.substr(3, 2);
+            std::stringstream ss1(p1);
+            std::stringstream ss2(p2);
+            ss1 >> h;
+            ss2 >> m;
+           checkTime(h,m);
+            return true;
+        }
+        else{
+            std::cout << "Formato orario errato" << std::endl;
+            return false;
+        }
+        
+    }
+    else{
+        std::cout << "La stringa non ha la lunghezza corretta" << std::endl;
+        return false;
+    }
+}
+
