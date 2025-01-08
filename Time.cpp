@@ -3,7 +3,7 @@
 #include <iostream>
 #include <sstream>
 
-// Costruttore
+//costruttori
 Time::Time() : ora(0), minuti(0) {
     currentTime = print(ora, minuti);
 }
@@ -16,7 +16,7 @@ Time::Time(int h, int m){
 Time::Time(std::string orario){
     int h,m;
     std::string part1, part2;
-    char str[5];
+    char str[6];
     std::strcpy (str, orario.c_str()); //str contiene una copia di orario in versione C-string
     p1 = str.substr(0, 2);
     p2 = str.substr(3, 2);       
@@ -28,30 +28,36 @@ Time::Time(std::string orario){
     minuti=m;    
 }
 
-// Verifica la validità dell'orario
-bool checkTime(int h, int min) {
-    return (h >= 0 && h < 24) && (min >= 0 && min < 60); // basta un false perchè dia errore
-}
 
-// Verifica se l'orario è nel futuro
-bool Time::isFutureTime(int h, int min) const {
+
+//verifica se l'orario è nel futuro
+/*bool Time::isFutureTime(int h, int min) const {
     if (h > ora || (h == ora && min > minuti)) {
         return true;
     }
     return false;
+}*/
+
+
+bool Time::isFutureTime(int h, int min) const {
+    int futureTime = h * 60 + min;
+    int currentTime = ora * 60 + minuti;
+
+    return futureTime > currentTime;
 }
 
-// Restituisce l'orario in formato stringa
-//Sintassi dell'operatore ternario:condizione ? valore_se_true : valore_se_false;
+
+//restituisce l'orario in formato stringa
+//sintassi dell'operatore ternario:condizione ? valore_se_true : valore_se_false;
 std::string Time::print(int h, int min) const {
     std::string hour = (h < 10 ? "0" : "") + std::to_string(h);
     std::string minute = (min < 10 ? "0" : "") + std::to_string(min);
     return "[" + hour + ":" + minute + "]";
 }
 
-// Restituisce l'orario attuale
+//restituisce l'orario attuale
 std::string Time::getCurrentTime() const {
-    return "[" + currentTime + "]" + " L'orario attuale è " + currentTime;
+    return print(ora, minuti) + " L'orario attuale è " + print(ora, minuti);
 }
 
 //resetta Time
@@ -67,7 +73,7 @@ int Time::toInt(){
 }
 
 //overload dell'operator +
-Time Time::operator+(Time& orario) { //sarebbe da mettere const Time& orario se l'oggetto passato come parametro non vogliamo vanga modificato all'interno dell'operatore, ovvero sia di solo lettura.
+Time Time::operator+(const Time& orario) { //sarebbe da mettere const Time& orario se l'oggetto passato come parametro non vogliamo vanga modificato all'interno dell'operatore, ovvero sia di solo lettura.
     // Somma deii minuti
     int totalMinutes = this->toInt() + orario.toInt();
     
@@ -92,33 +98,39 @@ Time Time::operator+(Time& orario) { //sarebbe da mettere const Time& orario se 
 }
 
 //overload dell'operator -
-Time Time::operator-(Time& orario) {
+Time Time::operator-(const Time& orario) {
     //sottrarre i minuti totali da entrambi gli orari
     int totalMinutes1 = this->toInt(); // Minuti totali dell'orario corrente (this)
     int totalMinutes2 = orario.toInt(); // Minuti totali dell'orario passato come parametro
 
-    int difference = totalMinutes1 - totalMinutes2;
-
-    // Se la differenza è negativa, aggiungiamo 24 ore (1440 minuti)
-    if (difference < 0) {
-        difference += 24 * 60;
+    //se la differenza è negativa faccio un cambio
+    if (totalMinutes1 < totalMinutes2) {
+        int cambio=totalMinutes1;
+        totalMinutes1=totalMinutes2;
+        totalMinutes2= cambio;
     }
+    
+    int difference = totalMinutes1 - totalMinutes2;
+    //calcolo delle nuove ore e minuti
+    int newOra = difference / 60;     // Nuove ore
+    int newMinuti = difference % 60;  // Nuovi minuti
 
-    // Calcolo delle nuove ore e minuti
-    int newOra = totalDifference / 60;     // Nuove ore
-    int newMinuti = totalDifference % 60;  // Nuovi minuti
-
-    // Restituiamo il risultato come un nuovo oggetto Time
+    //restituiamo il risultato come un nuovo oggetto Time
     return Time(newOra, newMinuti);
 }
 
 
+//verifica la validità dell'orario
+bool checkTime(int h, min) {
+    return (h >= 0 && h < 24) && (min >= 0 && min < 60); //basta un false perchè dia errore
+}
+
 //controlla se il formato Time è di tipo hh:mm
 bool checkFormat(std::string orario){
-    std::string part1, part2;
+    std::string p1, p2;
     int h, m;
     if(orario.length()==5){
-        char str[5];
+        char str[6];
         std::strcpy (str, orario.c_str()); //str contiene una copia di orario in versione C-string
         if (isdigit(str[0]) && isdigit(str[1]) && str[2]==':' && isdigit(str[3]) && isdigit(str[4])){
             p1 = str.substr(0, 2);
@@ -127,7 +139,10 @@ bool checkFormat(std::string orario){
             std::stringstream ss2(p2);
             ss1 >> h;
             ss2 >> m;
-            checkTime(h,m);
+            if (!checkTime(h,m)) {
+                std::cout << "Orario non valido!" << std::endl;
+                return false;
+            }
             return true;
         }
         else{
