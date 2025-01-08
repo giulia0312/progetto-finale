@@ -66,6 +66,53 @@ int Time::toInt(){
     return ora*60 + minuti;    
 }
 
+//overload dell'operator +
+Time Time::operator+(Time& orario) { //sarebbe da mettere const Time& orario se l'oggetto passato come parametro non vogliamo vanga modificato all'interno dell'operatore, ovvero sia di solo lettura.
+    // Somma deii minuti
+    int totalMinutes = this->toInt() + orario.toInt();
+    
+    // Calcolo delle nuove ore e minuti
+    int newOra = totalMinutes / 60;    // Nuove ore
+    int newMinuti = totalMinutes % 60; // Nuovi minuti
+
+    //qui è da capire come gestire la giornata, se arrivo a 25.30 lui mi dà 1.30, però finisco la giornata alle 00.00, per cui volete che restituisca 00.00
+    
+    // Gestione del caso quando le ore superano 24
+    /*if (newOra >= 24) {
+        newOra = newOra % 24;  // Le ore devono rimanere tra 0 e 23
+    }*/
+    
+    if (newOra >= 24) {
+        newOra = 0;
+        newMinuti = 0;
+    }
+    
+    //restituisce un nuovo oggetto Time come risultato
+    return Time(newOra, newMinuti);
+}
+
+//overload dell'operator -
+Time Time::operator-(Time& orario) {
+    //sottrarre i minuti totali da entrambi gli orari
+    int totalMinutes1 = this->toInt(); // Minuti totali dell'orario corrente (this)
+    int totalMinutes2 = orario.toInt(); // Minuti totali dell'orario passato come parametro
+
+    int difference = totalMinutes1 - totalMinutes2;
+
+    // Se la differenza è negativa, aggiungiamo 24 ore (1440 minuti)
+    if (difference < 0) {
+        difference += 24 * 60;
+    }
+
+    // Calcolo delle nuove ore e minuti
+    int newOra = totalDifference / 60;     // Nuove ore
+    int newMinuti = totalDifference % 60;  // Nuovi minuti
+
+    // Restituiamo il risultato come un nuovo oggetto Time
+    return Time(newOra, newMinuti);
+}
+
+
 //controlla se il formato Time è di tipo hh:mm
 bool checkFormat(std::string orario){
     std::string part1, part2;
