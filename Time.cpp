@@ -26,7 +26,7 @@ Time::Time(std::string orario){
     minuti=m;    
 }
 
-
+/* da non utilizzare se siamo sicure di usare il costurttore con hh.mm, perchè non utilizzo if
 Time::Time(std::string orario){
     int h, m;
     std::string p1, p2;
@@ -44,7 +44,7 @@ Time::Time(std::string orario){
     }
 }
 
-
+*/
 
 //verifica se l'orario è nel futuro
 /*bool Time::isFutureTime(int h, int min) const {
@@ -89,17 +89,17 @@ int Time::toInt(){
 }
 
 //overload dell'operator +
-Time Time::operator+(const Time& orario) { //sarebbe da mettere const Time& orario se l'oggetto passato come parametro non vogliamo vanga modificato all'interno dell'operatore, ovvero sia di solo lettura.
-    // Somma deii minuti
+Time Time::operator+(Time& orario) { 
+    //somma deii minuti
     int totalMinutes = this->toInt() + orario.toInt();
     
-    // Calcolo delle nuove ore e minuti
-    int newOra = totalMinutes / 60;    // Nuove ore
-    int newMinuti = totalMinutes % 60; // Nuovi minuti
+    //calcolo delle nuove ore e minuti
+    int newOra = totalMinutes / 60;    //nuove ore
+    int newMinuti = totalMinutes % 60; //nuovi minuti
 
     //qui è da capire come gestire la giornata, se arrivo a 25.30 lui mi dà 1.30, però finisco la giornata alle 00.00, per cui volete che restituisca 00.00
     
-    // Gestione del caso quando le ore superano 24
+    //gestione del caso quando le ore superano 24
     /*if (newOra >= 24) {
         newOra = newOra % 24;  // Le ore devono rimanere tra 0 e 23
     }*/
@@ -114,7 +114,7 @@ Time Time::operator+(const Time& orario) { //sarebbe da mettere const Time& orar
 }
 
 //overload dell'operator -
-Time Time::operator-(const Time& orario) {
+Time Time::operator-(Time& orario) {
     //sottrarre i minuti totali da entrambi gli orari
     int totalMinutes1 = this->toInt(); //minuti totali dell'orario corrente (this)
     int totalMinutes2 = orario.toInt(); //minuti totali dell'orario passato come parametro
