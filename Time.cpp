@@ -26,6 +26,17 @@ Time::Time(std::string orario){
     minuti=m;    
 }
 
+void Time::setH(int _h){
+    if(_h>=0 && _h<24)
+        ora=_h;  
+}
+
+void Time::setMin(int _min){
+   if(_min>=0 && _min<60)
+    minuti=_m;
+}
+
+
 //verifica se l'orario è nel futuro
 /*bool Time::isFutureTime(int h, int min) const {
     if (h > ora || (h == ora && min > minuti)) {
