@@ -17,7 +17,10 @@ public:
     Time();
     Time(int h, int m);
     Time(std::string orario);
-    
+
+    void setH(int _h);
+    void setMin(int _min);
+
     //restituisce l'orario in formato stringa [HH:MM]
     std::string print(int h, int min) const;
 
