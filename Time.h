@@ -31,14 +31,14 @@ public:
     int toInt();
 
     //overload delgli operatori + e -
-    Time operator+(Time& orario);
-    Time operator-(Time& orario);
+    Time operator+(const Time& orario);
+    Time operator-(const Time& orario);
 };
 
     //verifica la validità dell'orario (range 00:00 - 23:59)
-    bool checkTime(int h, int min);
+    static bool checkTime(int h, int min);
 
     //controlla se il formato Time è di tipo hh:mm
-    bool checkFormat(std::string orario);
+    static bool checkFormat(std::string orario);
 
 #endif //TIME_H
