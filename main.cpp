@@ -79,9 +79,8 @@ int main(){
                 else
                     std::cout << "Il dispositivo non esiste...";
             }
-            else{
+            else
                 std::cout << "Il comando non esiste...";
-            }
         }
         else if(input.compare(0, 2, "rm")){
             std::vector<std::string> words = wordSeparator(input);
@@ -95,21 +94,50 @@ int main(){
                 else
                     std::cout << "Il dispositivo non esiste...";
             }
-            else{
+            else
                 std::cout << "Il comando non esiste...";
-            }
         }
         else if(input.compare(0, 4, "show")){
+            std::vector<std::string> words = wordSeparator(input);
+            std::string deviceName;
 
+            if(words.at(0) == "show" && words.size() > 0 && words.size() < 3){
+                if(words.size() == 1){  //show
+                    hs.show();
+                }
+                else{   //show devicename
+                    deviceName = words.at(1);
+                    if(isValid(deviceName)){
+                        hs.show(deviceName);
+                    }
+                    else
+                        std::cout << "Il dispositivo non esiste...";
+                }
+            }
+            else
+                std::cout << "Il comando non esiste...";
         }
         else if(input.compare(0, 8, "set time")){
+            std::vector<std::string> words = wordSeparator(input);
 
+            if(words.at(1) == "time" && words.size() == 3){
+                Time time(words.at(2));
+                hs.setTime(time);
+            }
+            else
+                std::cout << "Il comando non esiste...";
         }
         else if(input == "reset time"){
+            std::vector<std::string> words = wordSeparator(input);
 
+            if(words.size() == 2){
+                hs.reset();
+            }
+            else
+                std::cout << "Il comando non esiste...";
         }
         else{
-
+            std::cout << "Comando inesistente.";
         }
     }
 
