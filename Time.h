@@ -31,8 +31,8 @@ public:
     int toInt();
 
     //overload delgli operatori + e -
-    Time operator+(const Time& orario);
-    Time operator-(const Time& orario);
+    Time operator+(Time& orario);
+    Time operator-(Time& orario);
 };
 
     //verifica la validità dell'orario (range 00:00 - 23:59)
