@@ -26,26 +26,6 @@ Time::Time(std::string orario){
     minuti=m;    
 }
 
-/* da non utilizzare se siamo sicure di usare il costurttore con hh.mm, perchè non utilizzo if
-Time::Time(std::string orario){
-    int h, m;
-    std::string p1, p2;
-    if (orario.length() == 5 && orario.at(2) == ':') {
-        if (isdigit(orario.at(0)) && isdigit(orario.at(1)) && isdigit(orario.at(3)) && isdigit(orario.at(4))) {
-            p1 = orario.substr(0, 2);
-            p2 = orario.substr(3, 2);       
-            std::stringstream ss1(p1);
-            std::stringstream ss2(p2);
-            ss1 >> h;
-            ss2 >> m;
-            ora = h;
-            minuti = m;    
-        }
-    }
-}
-
-*/
-
 //verifica se l'orario è nel futuro
 /*bool Time::isFutureTime(int h, int min) const {
     if (h > ora || (h == ora && min > minuti)) {
