@@ -205,6 +205,38 @@ int main() {
         }
     }
 
+
+
+
+
+    #include <iostream>
+#include <string>
+#include <fstream> 
+
+void logInteraction(std::ofstream &logFile, const std::string &message) {
+    std::cout << message << std::endl;  // Mostra nel terminale
+    logFile << message << std::endl;    // Salva nel file di log
+}
+
+int main(){
+std::ofstream logFile("log.txt");  // Apertura del file di log
+
+    // Verifica che il file si apra correttamente
+    if (!logFile.is_open()) {
+        std::cerr << "Errore nell'apertura del file di log!" << std::endl;
+        return 1;
+    }
+    
+    logInteraction(logFile, "Come ti chiami? \n");
+    
+    std::string s;
+    std::cin >> s;
+
+   
+logFile.close();
+    return 0;
+}
+
     logFile.close();  // Chiudi il file di log al termine del programma
     return 0;
 }
