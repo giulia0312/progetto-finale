@@ -205,6 +205,10 @@ int main() {
         }
     }
 
+    logFile.close();  // Chiudi il file di log al termine del programma
+    return 0;
+}
+
 
 
 
@@ -231,12 +235,8 @@ std::ofstream logFile("log.txt");  // Apertura del file di log
     
     std::string s;
     std::cin >> s;
-
+    logInteraction(logFile, "Risposta dell'utente: " + s);
    
 logFile.close();
-    return 0;
-}
-
-    logFile.close();  // Chiudi il file di log al termine del programma
     return 0;
 }
