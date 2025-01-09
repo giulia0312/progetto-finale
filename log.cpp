@@ -1,17 +1,12 @@
-#include <iostream>
-#include <fstream>  // per scrivere nei file
-#include <string>
-
-
-
-std::ofstream logFile("log.txt", std::ios::app);
 /*
+std::ofstream logFile("log.txt", std::ios::app);
+
 
 apre il file log.txt in modalità "append", quindi se il file esiste già, i nuovi dati 
 verranno aggiunti alla fine senza sovrascrivere i contenuti precedenti.
 Se il file non esiste, viene creato automaticamente.
 
-*/
+
 
     // Controlla se il file è stato aperto correttamente
     if (!logFile) {
@@ -48,18 +43,7 @@ void logInput(std::ofstream& logFile, const std::string& prompt, std::string& us
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
+*/
 
 
 #include "HomeSystem.h"
@@ -162,9 +146,6 @@ int main() {
                     logInteraction(logFile, "Il dispositivo non esiste...");
                 }
             }
-            else {
-                logInteraction(logFile, "Il comando non esiste...");
-            }
         }
         else if (input.compare(0, 2, "rm") == 0) {
             std::vector<std::string> words = wordSeparator(input);
@@ -179,9 +160,6 @@ int main() {
                 else {
                     logInteraction(logFile, "Il dispositivo non esiste...");
                 }
-            }
-            else {
-                logInteraction(logFile, "Il comando non esiste...");
             }
         }
         else if (input.compare(0, 4, "show") == 0) {
@@ -204,9 +182,6 @@ int main() {
                     }
                 }
             }
-            else {
-                logInteraction(logFile, "Il comando non esiste...");
-            }
         }
         else if (input.compare(0, 8, "set time") == 0) {
             std::vector<std::string> words = wordSeparator(input);
@@ -216,9 +191,6 @@ int main() {
                 hs.setTime(time);
                 logInteraction(logFile, "Orario impostato: " + words.at(2));
             }
-            else {
-                logInteraction(logFile, "Il comando non esiste...");
-            }
         }
         else if (input == "reset time") {
             std::vector<std::string> words = wordSeparator(input);
@@ -226,9 +198,6 @@ int main() {
             if (words.size() == 2) {
                 hs.reset();
                 logInteraction(logFile, "Orario resettato.");
-            }
-            else {
-                logInteraction(logFile, "Il comando non esiste...");
             }
         }
         else {
