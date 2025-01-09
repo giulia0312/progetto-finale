@@ -235,7 +235,7 @@ std::ofstream logFile("log.txt");  // Apertura del file di log
     
     std::string s;
     std::cin >> s;
-    logInteraction(logFile, "Risposta dell'utente: " + s);
+    logInteraction(logFile, s);
    
 logFile.close();
     return 0;
