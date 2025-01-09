@@ -33,7 +33,7 @@ void Time::setH(int _h){
 
 void Time::setMin(int _min){
    if(_min>=0 && _min<60)
-    minuti=_m;
+    minuti=_min;
 }
 
 
