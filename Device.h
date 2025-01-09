@@ -1,42 +1,63 @@
 #ifndef DEVICE_H
 #define DEVICE_H
 
-#include "Clock.h"
+#include "Time.h"
 
 #include <string>
 
-//classe base che gestisce i dispositivi
-class Device{
+// classe base che gestisce i dispositivi
+class Device
+{
     bool isOn;
-    Clock startTime;
-
+    
     protected:
+    Time startTime;
+    Time stopTime;
     std::string name;
     std::string ID;
-    double energy;
+    float power;
 
     public:
-    //lista dei possibili ID per i dispositivi
-    enum class Id {FV, TS, SB, FR, LT, LS, TP, FM, AS, TV};
-    
+    // lista dei possibili ID per i dispositivi
+    enum class Id
+    {
+        FV,
+        TS,
+        SB,
+        FR,
+        LT,
+        LS,
+        TP,
+        FM,
+        AS,
+        TV
+    };
+
     Device() = delete;
-    //Costruttore dispositivo generico che richiede il nome del dispositivo
+    // Costruttore dispositivo generico che richiede il nome del dispositivo
     Device(Id id, const std::string& n);
 
     std::string getName();
     std::string getID();
-    double getEnergy();
+    float getPower();
 
-    void setStartTime(Clock t);
+    virtual void setStartTime(Time t);
 
     virtual void removeTimer() = 0;
 
-    //imposta il dispositivo su "acceso"
-    void on();
-    //imposta il dispositivo su "spento"
-    void off();
-    //controlla se il dispositivo è acceso o spento
+    // imposta il dispositivo su "acceso"
+    void turnOn();
+    // imposta il dispositivo su "spento"
+    void turnOff();
+    // controlla se il dispositivo è acceso o spento
     bool is_on();
+    // restituisce true se il dispositivo è Manuale, false se a Ciclo Prefissato
+    virtual bool isM() = 0;
 };
 
-#endif //DEVICE_H
+//restituisce true se il nome del dispositivo esiste
+bool isValid(std::string& name);
+//restituisce true se il nome del dispoitivo corrisponde a uno Manuale
+bool isM(std::string& name);
+
+#endif // DEVICE_H
