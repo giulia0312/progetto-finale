@@ -112,7 +112,7 @@ Time Time::operator-(Time& orario) {
     return Time(newOra, newMinuti);
 }
 
-//overload dell'operator -
+//overload dell'operator <
 bool Time::operator<(Time& orario) {
     //sottrarre i minuti totali da entrambi gli orari
     int totalMinutes1 = this->toInt(); //minuti totali dell'orario corrente (this)
