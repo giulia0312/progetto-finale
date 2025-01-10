@@ -1,3 +1,5 @@
+//VERSIONE FINALE DEL MAIN
+
 #include "HomeSystem.h"
 #include <iostream>
 #include <sstream>
