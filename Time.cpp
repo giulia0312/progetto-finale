@@ -120,7 +120,10 @@ bool Time::operator<(Time& orario) {
 }
 
 Time Time::operator++(Time& orario) {
-    return orario+1;
+    int totalMinutes = orario.toInt()+1;
+    int newOra = difference / 60;     //nuove ore
+    int newMinuti = difference % 60;  //nuovi minuti
+    return Time(newOra, newMinuti);
 }
 
 //verifica la validità dell'orario
