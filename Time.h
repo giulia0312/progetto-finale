@@ -36,6 +36,7 @@ public:
     //overload delgli operatori + e -
     Time operator+(Time& orario);
     Time operator-(Time& orario);
+    bool operator<(Time& orario);
 };
 
     //verifica la validità dell'orario (range 00:00 - 23:59)
