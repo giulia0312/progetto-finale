@@ -7,7 +7,7 @@ class Time {
 private:
     int ora;                     //ore attuali
     int minuti;                  //minuti attuali
-    std::string currentTime;     //orario corrente in formato stringa
+    std::string presentTime;     //orario corrente in formato stringa
 
     //verifica se l'orario fornito è nel futuro rispetto a quello corrente
     bool isFutureTime(int h, int min) const;
@@ -25,7 +25,7 @@ public:
     std::string print(int h, int min) const;
 
     //restituisce l'orario corrente in formato stringa
-    std::string getCurrentTime() const;
+    std::string getPresentTime() const;
 
     //reimposta l'orario a 00:00
     std::string reset();
