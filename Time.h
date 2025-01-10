@@ -37,7 +37,7 @@ public:
     Time operator+(Time& orario);
     Time operator-(Time& orario);
     bool operator<(Time& orario);
-    Time operator++(Time& orario);
+    Time operator++();
     bool operator==(Time& orario);
 };
 
