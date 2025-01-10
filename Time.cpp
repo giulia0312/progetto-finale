@@ -121,9 +121,15 @@ bool Time::operator<(Time& orario) {
 
 Time Time::operator++(Time& orario) {
     int totalMinutes = orario.toInt()+1;
-    int newOra = difference / 60;     //nuove ore
-    int newMinuti = difference % 60;  //nuovi minuti
+    int newOra = totalMinutes / 60;     //nuove ore
+    int newMinuti = totalMinutes % 60;  //nuovi minuti
     return Time(newOra, newMinuti);
+}
+
+bool Time::operator==(Time& orario){
+    if(ora==orario.ora && minuti==orario.minuti)
+        return true;
+    return false;
 }
 
 //verifica la validità dell'orario
