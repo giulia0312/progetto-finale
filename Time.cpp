@@ -2,6 +2,7 @@
 #include <string>
 #include <iostream>
 #include <sstream>
+#include <stdexcept>
 
 //costruttori
 Time::Time() : ora(0), minuti(0) {
