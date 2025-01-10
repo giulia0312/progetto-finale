@@ -68,10 +68,10 @@ std::string Time::getCurrentTime() const {
 }
 
 //resetta Time
-void Time::reset(){
+std::string Time::reset(){
     ora=0; 
     minuti=0;
-    currentTime = print(ora, minuti);
+    return getcurrentTime;
 }
 
 //dati ora e minuto trasformo il tutto in una somma di minuti
