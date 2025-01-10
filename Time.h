@@ -28,7 +28,7 @@ public:
     std::string getCurrentTime() const;
 
     //reimposta l'orario a 00:00
-    void reset();
+    std::string reset();
 
     //trasforma le ore e i minuti in una somma di minuti
     int toInt();
