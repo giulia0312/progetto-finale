@@ -1,110 +1,61 @@
-/*
-std::ofstream logFile("log.txt", std::ios::app);
-
-
-apre il file log.txt in modalità "append", quindi se il file esiste già, i nuovi dati 
-verranno aggiunti alla fine senza sovrascrivere i contenuti precedenti.
-Se il file non esiste, viene creato automaticamente.
-
-
-
-    // Controlla se il file è stato aperto correttamente
-    if (!logFile) {
-        std::cerr << "Errore nell'aprire il file di log!" << std::endl;
-        return 1;  // Esci in caso di errore
-    }
-
-
-
-//sotto ogni cout
-logFile << ...;
-
-
-
-//alla fine
-logFile.close();
-
-
-
-
-
-// Funzione per fare cin e loggare l'input
-void logInput(std::ofstream& logFile, const std::string& prompt, std::string& userInput) {
-    std::cout << prompt;
-    logFile << prompt;  // Scrivi nel file di log il prompt
-
-    std::getline(std::cin, userInput);  // Leggi l'input dell'utente
-    std::cout << userInput << std::endl;  // Stampa l'input nel terminale
-    logFile << userInput << std::endl;   // Scrivi l'input nel file di log
-}
-
-
-
-
-
-
-*/
-
-
 #include "HomeSystem.h"
 #include <iostream>
 #include <sstream>
-#include <fstream>  // Aggiungi la libreria per lavorare con i file
+#include <fstream>  //aggiunta la libreria per lavorare con i file
 
 // FUNZIONI AUSILIARIE
-std::vector<std::string> wordSeparator(std::string in) {
-    std::istringstream stream(in);  // flusso da stringa
-    std::vector<std::string> v; // per contenere le parole lette
-
+std::vector<std::string> wordSeparator(std::string in){
+    std::istringstream stream(in);  //flusso da stringa
+    std::vector<std::string> v; //per contenere le parole lette
     std::string word;
-    while (stream >> word) {  // usa ws come delimitatore
+    while (stream >> word){  //usa ws come delimitatore
         v.push_back(word);
     }
 
     return v;
 }
 
+
 void logInteraction(std::ofstream &logFile, const std::string &message) {
-    std::cout << message << std::endl;  // Mostra nel terminale
-    logFile << message << std::endl;    // Salva nel file di log
+    std::cout << message << std::endl;  //mostra nel terminale
+    logFile << message << std::endl;    //salva nel file di log
 }
 
 int main() {
     HomeSystem hs(3.5);
-    std::ofstream logFile("log.txt");  // Apertura del file di log
+    std::ofstream logFile("log.txt");  //apertura del file di log
 
-    // Verifica che il file si apra correttamente
+    //verifica che il file si apra correttamente
     if (!logFile.is_open()) {
-        std::cerr << "Errore nell'apertura del file di log!" << std::endl;
+        std::cerr << "Errore nell'apertura del file di log.\n";
         return 1;
     }
 
-    logInteraction(logFile, "Questo programma gestisce il tuo sistema domotico.");
+    logInteraction(logFile, "Questo programma gestisce il tuo sistema domotico.\n");
 
     std::string input;
-    while (true) {
-        // menù
-        logInteraction(logFile, "Menù dei comandi:");
-        logInteraction(logFile, "exit");
-        logInteraction(logFile, "set ${DEVICENAME} on");
-        logInteraction(logFile, "set ${DEVICENAME} off");
-        logInteraction(logFile, "set ${DEVICENAME} ${START}");
-        logInteraction(logFile, "set ${DEVICENAME} ${START} ${STOP}");
-        logInteraction(logFile, "rm ${DEVICENAME}");
-        logInteraction(logFile, "show");
-        logInteraction(logFile, "show ${DEVICENAME}");
-        logInteraction(logFile, "set time ${TIME}");
-        logInteraction(logFile, "reset time");
+    while(true){
+        logInteraction(logFile, "Menù dei comandi:\n");
+        logInteraction(logFile, "exit\n");
+        logInteraction(logFile, "set ${DEVICENAME} on\n");
+        logInteraction(logFile, "set ${DEVICENAME} off\n");
+        logInteraction(logFile, "set ${DEVICENAME} ${START}\n");
+        logInteraction(logFile, "set ${DEVICENAME} ${START} ${STOP}\n");
+        logInteraction(logFile, "rm ${DEVICENAME}\n");
+        logInteraction(logFile, "show\n");
+        logInteraction(logFile, "show ${DEVICENAME}\n");
+        logInteraction(logFile, "set time ${TIME}\n");
+        logInteraction(logFile, "reset time\n");
 
         // apertura flusso entrata
         std::cin >> input;
         
         // Salva l'input dell'utente nel log
-        logInteraction(logFile, "Utente ha inserito: " + input);
+        logFile << input <<std::endl;
 
         // controllo del comando
         if (input == "exit") {
-            logInteraction(logFile, "Exit Program.");
+            logInteraction(logFile, "Exit Program.\n");
             break;
         }
         else if (input.compare(0, 3, "set") == 0) {
@@ -213,7 +164,7 @@ int main() {
 
 
 
-    #include <iostream>
+#include <iostream>
 #include <string>
 #include <fstream> 
 
