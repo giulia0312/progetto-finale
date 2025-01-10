@@ -76,13 +76,6 @@ Time Time::operator+(Time& orario) {
     //calcolo delle nuove ore e minuti
     int newOra = totalMinutes / 60;    //nuove ore
     int newMinuti = totalMinutes % 60; //nuovi minuti
-
-    //qui è da capire come gestire la giornata, se arrivo a 25.30 lui mi dà 1.30, però finisco la giornata alle 00.00, per cui volete che restituisca 00.00
-    
-    //gestione del caso quando le ore superano 24
-    /*if (newOra >= 24) {
-        newOra = newOra % 24;  // Le ore devono rimanere tra 0 e 23
-    }*/
     
     if (newOra >= 24) {
         newOra = 0;
