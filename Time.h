@@ -33,10 +33,11 @@ public:
     //trasforma le ore e i minuti in una somma di minuti
     int toInt();
 
-    //overload delgli operatori + e -
+    //overload delgli operatori +  - < ++
     Time operator+(Time& orario);
     Time operator-(Time& orario);
     bool operator<(Time& orario);
+    Time operator++(Time& orario);
 };
 
     //verifica la validità dell'orario (range 00:00 - 23:59)
