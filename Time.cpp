@@ -5,7 +5,7 @@
 
 //costruttori
 Time::Time() : ora(0), minuti(0) {
-    presentTime = print(ora, minuti);
+    presentTime = print();
 }
 
 Time::Time(int h, int m){
@@ -53,14 +53,14 @@ std::string Time::print() const {
 
 //restituisce l'orario attuale
 std::string Time::getPresentTime() const {
-    return "[" + print(ora, minuti) + "] L'orario attuale è " + print(ora, minuti);
+    return "[" + print() + "] L'orario attuale è " + print();
 }
 
 //resetta Time
 std::string Time::reset(){
     ora=0; 
     minuti=0;
-    return getPresentTime;
+    return getPresentTime();
 }
 
 //dati ora e minuto trasformo il tutto in una somma di minuti
@@ -153,4 +153,3 @@ bool checkFormat(std::string orario){
         return false;
     }
 }
-
