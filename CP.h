@@ -10,8 +10,12 @@ class CP : public Device{
     public:
     CP(Id id, const std::string& n);
 
-    void removeTimer();
-
+    Time getCycleDuration();
+    
+    //imposta l'orario d'inizio e di conseguenza anche di fine (in base al cycleDuration)
+    void setStartTime(Time t);
+    
+    //restituisce false
     bool isM();
 };
 
