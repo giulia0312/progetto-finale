@@ -56,9 +56,9 @@ bool Time::isFutureTime(int h, int min) const {
 
 //restituisce l'orario in formato stringa
 //sintassi dell'operatore ternario:condizione ? valore_se_true : valore_se_false;
-std::string Time::print(int h, int min) const {
-    std::string hour = (h < 10 ? "0" : "") + std::to_string(h);
-    std::string minute = (min < 10 ? "0" : "") + std::to_string(min);
+std::string Time::print() const {
+    std::string hour = (ora < 10 ? "0" : "") + std::to_string(ora);
+    std::string minute = (minuti < 10 ? "0" : "") + std::to_string(minuti);
     return hour + ":" + minute;
 }
 
