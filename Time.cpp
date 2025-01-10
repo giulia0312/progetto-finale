@@ -120,10 +120,10 @@ bool Time::operator<(Time& orario) {
 
     int difference = totalMinutes1 - totalMinutes2;
     if (difference < 0) {
-          return false
+          return true;
     }
     
-    return true;
+    return false;
 }
 
 //verifica la validità dell'orario
