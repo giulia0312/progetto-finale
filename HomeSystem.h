@@ -4,7 +4,6 @@
 #include "Device.h"
 #include "CP.h"
 #include "M.h"
-#include "Devices.h"
 #include "Time.h"
 
 #include <vector>
@@ -15,57 +14,80 @@
 
 
 class HomeSystem {
-      Devices devices;
 
-      const float POWER;                  //float 32 bit, un po' più efficiente di double che ne occupa 64
-      float currentPower;                 //tiene conto della potenza usata ogni volta che si attiva un elettrodomestico                   DA TRADURRE
-      Time currentTime;                   //Tiene conto del tempo attuale 
-      
+      std::vector<M> manualDevices;
+      std::vector<CP> cpDevices;
+      std::vector<M> activeM;
+      std::vector<CP> activeCP;
+
+      const float POWER;                  //Potenza del sistema di 3,5 kW
+      float currentPower;                 //Variabile che considera la potenza usata ogni volta che si attiva un elettrodomestico
+      Time currentTime;                   //Variabile che considera il tempo attuale
+
       float getTotalPower();
       bool powerOverload();
-
+      void removeActiveM(M m);
+      void removeActiveCP(CP cp);
+      
       public:
-            //Constructor
+            //Costruttore
             HomeSystem(const float power);
 
-            //Turns on the device, both CP and M
+            //Funzione che accende il dispositivo, sia CP che M
             std::string setOn(std::string& name); 
 
-            //Turns off the device
-            std::string setOff(std::string& name);
+            //Funzione che spegne il dispositivo, sia Cp che M
+            std::string setOff(std::string name);
                         
-            //Shows the list of all the devices, active and inactive, with the production/energy consumption of each from 00:00 to the moment of sending the command
+            /*Funzione che mostra la lista di tutti i dispositivi, attivi e inattivi, con la produzione/consumo 
+            di energia di ogni dispositivo dalle ore 00:00 al momento di invio del comando*/
             std::string show();                      
             
-            //Shows production/energy consumption of a specific device
-            std::string show(std::string& name);
+            //Funzione che mostra la produzione/consumo di energia di un dispositivo specifico
+            std::string show(std::string name);
 
-            //It goes to a specific time of the day
+            //Funzione che va a una specifica ora del giorno
             std::string setTime(Time goToTime);
 
-            //Sets the starting and the shutdown time only for CP devices
-            std::string setDeviceSchedule(std::string& name, Time start);
-
-            //Sets the starting and the shutdown time only for M devices
-            std::string setDeviceSchedule(std::string& name, Time start, Time stop);
+            //Funzione che imposta l'orario di accensione e spegnimento solo per i dispositivi M
+            std::string setDeviceSchedule(std::string name, Time start, Time stop);
             
-            //Removes the timer associated to the device
-            std::string remove(std::string& name);
+            //Funzione che rimuove il timer associato a un dispositivo
+            std::string remove(std::string name);
 
-            //Reset time of the system, returning it to the time 00:00, returns all devices to initial conditions. Any timers added after system startup are preserved
+            /*Funzione che resetta il tempo del sistema, riportando il tempo alle ore 00:00, riporta tutti i dispositivi 
+            alle condizioni iniziali.Qualunque timer aggiunto dopo l'avvio del sistema sono mantenuti*/
             std::string resetTime();
 
-            //Brings back the system to the initial conditions, the time is set to 00:00 and all timers are removed. All devices are turned off
+            //Funzione che rimuove i timer da tutti i dispositivi, tutti i dispositivi rimangono nel loro stato attuale, acceso o spento
+            std::string resetTimers();
+
+            /*Funzione che riporta il sistema alle condizioni iniziali, il tempo è impostato alle ore 00:00 e tutti i timer sono rimossi. 
+            Tutti i dispositivi vengono spenti*/
             std::string resetAll();
 
-            // Reimposta l'orario a 00:00
-            void reset();
+            //Funzione che calcola la potenza totale
+            float getTotalPower();
 
-            //Calculates the Total Power
-            float HomeSystem::getTotalPower();
+            Time getCurrentTime();
 
-            //Checks if there's Power Overload
-            bool HomeSystem::checkPowerOverload();
+            //Funzione che calcola se c'è overload della potenza
+            bool checkPowerOverload();
+
+            //Funzione che rimuove un dispositvo M dalla lista dei dispositivi M attivi, una volta spento
+            void removeActiveM(M m);
+
+            //Funzione che rimuove un dispositivo CP dalla lista dei dispositivi CP attivi, una volta spento
+            void removeActiveCP(CP cp);
+            
+            //Funzione che mostra lo stato di un dispositivo
+            std::string showStatus(std::string name);
+            
+            //Funzione che, dato il nome, cerca e resistuisce un dispositivo M
+            M findM(std::string name);
+
+            //Funzione che, dato il nome, cerca e resistuisce un dispositivo CP
+            CP findCP(std::string name);
 
             /*PER CLASSE DEVICE MI SERVIREBBE IMPLEMETNATAT QUESTA FUNZIONE removeTimer()
             che mi rimuove tutti i timer associati a un dispositivo
@@ -82,8 +104,9 @@ class HomeSystem {
             }
             così posso usarlo per remove
 
-            e una funzione ShowStatus() che ritorna il nome di un Device, se è attivo o no, e la potenza del device
+            e una funzione ShowStatus() che ritorna il nome di un Device, se è attivo o no, e la potenza
 };
 */
 };
+
 #endif //HOMESYSTEM_H
