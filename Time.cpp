@@ -59,12 +59,12 @@ bool Time::isFutureTime(int h, int min) const {
 std::string Time::print(int h, int min) const {
     std::string hour = (h < 10 ? "0" : "") + std::to_string(h);
     std::string minute = (min < 10 ? "0" : "") + std::to_string(min);
-    return "[" + hour + ":" + minute + "]";
+    return hour + ":" + minute;
 }
 
 //restituisce l'orario attuale
 std::string Time::getCurrentTime() const {
-    return print(ora, minuti) + " L'orario attuale è " + print(ora, minuti);
+    return "[" + print(ora, minuti) + "] L'orario attuale è " + print(ora, minuti);
 }
 
 //resetta Time
