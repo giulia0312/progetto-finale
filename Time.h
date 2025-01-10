@@ -21,6 +21,7 @@ public:
     void setH(int _h);
     void setMin(int _min);
 
+    bool checkTime();
     //restituisce l'orario in formato stringa [HH:MM]
     std::string print() const;
 
