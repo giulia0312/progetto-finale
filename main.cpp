@@ -2,6 +2,7 @@
 
 #include <iostream>
 #include <sstream>
+#include <fstream>
 
 //FUNZIONI AUSILIARIE
 //restituisce un vettore con le parole della frase data come parametro
@@ -15,6 +16,11 @@ std::vector<std::string> wordSeparator(std::string in){
     }
 
     return v;
+}
+
+void logInteraction(std::ofstream logFile, const std::string& message) {
+    std::cout << message << std::endl;  // Mostra nel terminale
+    logFile << message << std::endl;
 }
 
 int main(){
@@ -43,7 +49,7 @@ int main(){
             std::cout << "Exit Program." << std::endl;
             break;
         }
-        else if(input.compare(0, 3, "set")){
+        else if(input.compare(0, 3, "set") == 0){
             std::vector<std::string> words = wordSeparator(input);
             std::string deviceName;
             std::string command3;
@@ -51,30 +57,55 @@ int main(){
 
             if(words.at(0) == "set" && words.size() > 2 && words.size() < 5){
                 deviceName = words.at(1);
-                if(isValid(deviceName)){
-                    Device d = hs.find(deviceName);
-                    command3 = words.at(2); //salva la terza parola del comando
-                    if(command3 == "on"){
-                        hs.setOn(deviceName);
-                    }
-                    else if(command3 == "off"){
-                        hs.setOff(deviceName);
-                    }
-                    else if(checkFormat(command3)){
-                        if(words.size() == 3){   //start
-
-                            //d.setStartTime(START);
+                if(isValid(deviceName)){    //se il comando è valido
+                    if(isM(deviceName)){    //se il dispositivo è Manuale
+                        M m = hs.findM(deviceName);
+                        command3 = words.at(2); //salva la terza parola del comando
+                        if(command3 == "on"){
+                            hs.setOn(deviceName);
                         }
-                        else{   //start + stop
-                            command4 = words.at(3); //salva la quarta parola del comando
-                            if(checkFormat(command4)){
-                                //d.setStartTime(START);
-                                //d.setStopTime(STOP);
+                        else if(command3 == "off"){
+                            hs.setOff(deviceName);
+                        }
+                        else if(checkFormat(command3)){
+                            if(words.size() == 3){   //start
+                                m.setStartTime(command3);
+                            }
+                            else{   //start + stop
+                                command4 = words.at(3); //salva la quarta parola del comando
+                                if(checkFormat(command4)){
+                                    m.setStartTime(command3);
+                                    m.setStopTime(command3);
+                                }
                             }
                         }
+                        else
+                            std::cout << "Il comando non esiste...";
                     }
-                    else
-                        std::cout << "Il comando non esiste...";
+                    else{   //se il dispositivo è a Ciclo Prefissato
+                        CP cp = hs.findCP(deviceName);
+                        command3 = words.at(2); //salva la terza parola del comando
+                        if(command3 == "on"){
+                            hs.setOn(deviceName);
+                        }
+                        else if(command3 == "off"){
+                            hs.setOff(deviceName);
+                        }
+                        else if(checkFormat(command3)){
+                            if(words.size() == 3){   //start
+                                cp.setStartTime(command3);
+                            }
+                            else{   //start + stop
+                                command4 = words.at(3); //salva la quarta parola del comando
+                                if(checkFormat(command4)){
+                                    cp.setStartTime(command3);
+                                    cp.setStopTime(command3);
+                                }
+                            }
+                        }
+                        else
+                            std::cout << "Il comando non esiste...";
+                    }
                 } 
                 else
                     std::cout << "Il dispositivo non esiste...";
@@ -82,7 +113,7 @@ int main(){
             else
                 std::cout << "Il comando non esiste...";
         }
-        else if(input.compare(0, 2, "rm")){
+        else if(input.compare(0, 2, "rm") == 0){
             std::vector<std::string> words = wordSeparator(input);
             std::string deviceName;
 
@@ -97,7 +128,7 @@ int main(){
             else
                 std::cout << "Il comando non esiste...";
         }
-        else if(input.compare(0, 4, "show")){
+        else if(input.compare(0, 4, "show") == 0){
             std::vector<std::string> words = wordSeparator(input);
             std::string deviceName;
 
@@ -117,7 +148,7 @@ int main(){
             else
                 std::cout << "Il comando non esiste...";
         }
-        else if(input.compare(0, 8, "set time")){
+        else if(input.compare(0, 8, "set time") == 0){
             std::vector<std::string> words = wordSeparator(input);
 
             if(words.at(1) == "time" && words.size() == 3){
@@ -131,7 +162,7 @@ int main(){
             std::vector<std::string> words = wordSeparator(input);
 
             if(words.size() == 2){
-                hs.reset();
+                (hs.getCurrentTime()).reset();
             }
             else
                 std::cout << "Il comando non esiste...";
