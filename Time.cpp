@@ -5,7 +5,7 @@
 
 //costruttori
 Time::Time() : ora(0), minuti(0) {
-    currentTime = print(ora, minuti);
+    presentTime = print(ora, minuti);
 }
 
 Time::Time(int h, int m){
@@ -38,7 +38,7 @@ void Time::setMin(int _min){
 
 bool Time::isFutureTime(int h, int min) const {
     int futureTime = h * 60 + min;
-    int currentTime = ora * 60 + minuti;
+    int presentTime = ora * 60 + minuti;
 
     return futureTime > presentTime;
 }
@@ -60,7 +60,7 @@ std::string Time::getPresentTime() const {
 std::string Time::reset(){
     ora=0; 
     minuti=0;
-    return getcurrentTime;
+    return getPresentTime;
 }
 
 //dati ora e minuto trasformo il tutto in una somma di minuti
