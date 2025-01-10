@@ -36,23 +36,12 @@ void Time::setMin(int _min){
     minuti=_min;
 }
 
-
-//verifica se l'orario è nel futuro
-/*bool Time::isFutureTime(int h, int min) const {
-    if (h > ora || (h == ora && min > minuti)) {
-        return true;
-    }
-    return false;
-}*/
-
-
 bool Time::isFutureTime(int h, int min) const {
     int futureTime = h * 60 + min;
     int currentTime = ora * 60 + minuti;
 
-    return futureTime > currentTime;
+    return futureTime > presentTime;
 }
-
 
 //restituisce l'orario in formato stringa
 //sintassi dell'operatore ternario:condizione ? valore_se_true : valore_se_false;
@@ -63,7 +52,7 @@ std::string Time::print() const {
 }
 
 //restituisce l'orario attuale
-std::string Time::getCurrentTime() const {
+std::string Time::getPresentTime() const {
     return "[" + print(ora, minuti) + "] L'orario attuale è " + print(ora, minuti);
 }
 
@@ -123,6 +112,19 @@ Time Time::operator-(Time& orario) {
     return Time(newOra, newMinuti);
 }
 
+//overload dell'operator -
+bool Time::operator<(Time& orario) {
+    //sottrarre i minuti totali da entrambi gli orari
+    int totalMinutes1 = this->toInt(); //minuti totali dell'orario corrente (this)
+    int totalMinutes2 = orario.toInt(); //minuti totali dell'orario passato come parametro
+
+    int difference = totalMinutes1 - totalMinutes2;
+    if (difference < 0) {
+          return false
+    }
+    
+    return true;
+}
 
 //verifica la validità dell'orario
 bool checkTime(int h, int min) {
