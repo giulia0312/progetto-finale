@@ -23,9 +23,9 @@ class HomeSystem {
       const float POWER;                  //Potenza del sistema di 3,5 kW
       float currentPower;                 //Variabile che considera la potenza usata ogni volta che si attiva un elettrodomestico
       Time currentTime;                   //Variabile che considera il tempo attuale
+      Time futureTime;                    //Variabile che considera il tempo a cui voglio andare
 
-      M findM(std::string name);
-      CP findCP(std::string name);
+
       float getTotalPower();
       bool powerOverload();
       void removeActiveM(M m);
@@ -35,9 +35,6 @@ class HomeSystem {
 
             //Costruttore
             HomeSystem(const float power);
-
-            std::vector<M> activeManual;
-            std::vector<CP> activeCP;
 
             // gruppo di dispositivi inizialmente tutti spenti
             //Devices();
@@ -56,10 +53,10 @@ class HomeSystem {
             std::string show(std::string name);
 
             //Funzione che va a una specifica ora del giorno
-            std::string setTime(Time goToTime);
+            std::string setTime(Time futureTime);
 
             //Funzione che imposta l'orario di accensione e spegnimento solo per i dispositivi M
-            std::string setDeviceSchedule(std::string name, Time start, Time stop);
+            std::string setScheduleDevice(std::string name, Time start, Time stop);
             
             //Funzione che rimuove il timer associato a un dispositivo
             std::string remove(std::string name);
@@ -110,8 +107,6 @@ class HomeSystem {
                    hasStopTime = false;
             }
             così posso usarlo per remove
-
-            e una funzione ShowStatus() che ritorna il nome di un Device, se è attivo o no, e la potenza
 };
 */
 };
