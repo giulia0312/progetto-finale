@@ -51,7 +51,7 @@ int main() {
         std::cin >> input;
         
         //salva l'input dell'utente nel log
-        logFile << input <<std::endl;
+        logFile << input << std::endl;
 
         //controllo del comando
         if (input == "exit") {
