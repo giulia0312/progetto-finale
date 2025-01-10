@@ -119,6 +119,10 @@ bool Time::operator<(Time& orario) {
     return false;
 }
 
+Time Time::operator++(Time& orario) {
+    return orario+1;
+}
+
 //verifica la validità dell'orario
 bool checkTime(int h, int min) {
     return (h >= 0 && h < 24) && (min >= 0 && min < 60); //basta un false perchè dia errore
