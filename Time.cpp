@@ -43,6 +43,10 @@ bool Time::isFutureTime(int h, int min) const {
     return futureTime > presentTime;
 }
 
+bool Time::checkTime(){
+    return (ora >= 0 && ora < 24) && (minuti >= 0 && minuti < 60);
+}
+
 //restituisce l'orario in formato stringa
 //sintassi dell'operatore ternario:condizione ? valore_se_true : valore_se_false;
 std::string Time::print() const {
@@ -120,7 +124,7 @@ bool Time::operator<(Time& orario) {
 }
 
 Time Time::operator++() {
-    int totalMinutes = this->toInt()+1;
+    int totalMinutes = toInt()+1;
     int newOra = totalMinutes / 60;     //nuove ore
     int newMinuti = totalMinutes % 60;  //nuovi minuti
     return Time(newOra, newMinuti);
