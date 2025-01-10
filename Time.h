@@ -22,7 +22,7 @@ public:
     void setMin(int _min);
 
     //restituisce l'orario in formato stringa [HH:MM]
-    std::string print(int h, int min) const;
+    std::string print() const;
 
     //restituisce l'orario corrente in formato stringa
     std::string getPresentTime() const;
