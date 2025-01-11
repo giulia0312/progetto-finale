@@ -40,10 +40,10 @@ HomeSystem::HomeSystem(const float maxPower)
 
 std::string HomeSystem::setOn(std::string& name){
     try{
-        if(isValid(name)){ //findM
-            // Cerca nei dispositivi M
+        std::ostringstream output;
+        if (isValid(name)){ //findM
+        // Cerca nei dispositivi M
         for (M& m : manualDevices){
-            std::ostringstream output;
             if (m.getName() == name){
                 if (m.is_on()) {
                     return "Il dispositivo " + m.getName() + " è già acceso!\n";
@@ -53,9 +53,9 @@ std::string HomeSystem::setOn(std::string& name){
                 currentPower += m.getPower();
 
                 if (powerOverload()){
-                    m.turnOff(currentTime);
+                    m.turnOff(currentTime); 
                     currentPower -= m.getPower();
-                    output << "\n" + currentTime.print() << "Il dispositivo " + m.getName() + " è stato spento.\n";
+                    output << "\n" + currentTime.print() << "Il dispositivo " + m.getName() + " è stato spento perché è stata raggiunta la potenza massima.\n";
                     activeM.pop_back();
                 }
                 return "Il dispositivo " + name + " è stato acceso.\n";
@@ -63,19 +63,22 @@ std::string HomeSystem::setOn(std::string& name){
         }
         // Cerca nei dispositivi CP
         for (CP& cp : cpDevices){
-            std::ostringstream output; //findCP
             if (cp.getName() == name){
                 if (cp.is_on()){
                     return "Il dispositivo " + cp.getName() + " è già acceso!\n";
                 }
                 cp.turnOn(currentTime);
                 activeCP.push_back(cp);
-                currentPower += cp.getPower();
-                //CONTROLLO DA QUANDO ACCENDO ALLA FINE DEL SUO TEMPO
-                if (powerOverload()){
+                currentPower += cp.getPower(); 
+                /*if(currentTime > cp.getStartTime() + cp.getCycleDuration()){
                     cp.turnOff(currentTime);
+                    activeCP.pop_back();
+                    return "Il dispositivo " + cp.getName() + " si è spento perché è terminato il suo ciclo.\n";
+                }*/
+                if (powerOverload()){
+                    cp.turnOff(currentTime); 
                     currentPower -= cp.getPower();
-                    output << "\n" + currentTime.print() << "Il dispositivo " + cp.getName() + " è stato spento.\n";
+                    output << "\n" + currentTime.print() << "Il dispositivo " + cp.getName() + " è stato spento perché è stata raggiunta la potenza massima.\n";
                     activeCP.pop_back();
                 }
                 return "Il dispositivo " + name + " è stato acceso.\n";
@@ -91,8 +94,8 @@ std::string HomeSystem::setOn(std::string& name){
 
 std::string HomeSystem::setOff(std::string& name){
     try{
-        //SISTEMARE GLI ERRORI
-        // Cerca nei dispositivi M
+        if (isValid(name)){
+         // Cerca nei dispositivi M
         for (M& m : activeM){
             std::ostringstream output;
             if (m.getName() == name){
@@ -112,14 +115,14 @@ std::string HomeSystem::setOff(std::string& name){
             if (cp.getName() == name){
                 if (!cp.is_on()){
                 return "Il dispositivo " + cp.getName() + " è già spento!\n";
-            }
+                }
             cp.turnOff(currentTime);
             currentPower -= cp.getPower();
             removeActiveCP(cp); //removes a from activeDevices
             return currentTime.print() + "Il dispositivo " + cp.getName() + " è spento.\n";
-            }
-            
-        }
+            }  
+        }   
+        }  
     }
     catch (const std::exception& e){
         return "Dispositivo non trovato! Inserire il nome corretto.\n";
@@ -196,6 +199,8 @@ std::string HomeSystem::setTime(Time futureTime){
     try{
         if(futureTime.checkTime()){
         std::ostringstream output;
+        output << "[" << currentTime.print() << "] L'orario attuale è " << currentTime.print() << ".\n";
+
         while(currentTime < futureTime){
             for(int i = 0; i < manualDevices.size(); i++){
                 if((manualDevices.at(i)).getStartTime() == currentTime){
@@ -241,8 +246,15 @@ std::string HomeSystem::setTime(Time futureTime){
                     output << "Il dispositivo '" << cpDevices.at(j).getName() << "' si è spento.\n";
                 }    
             }
-                currentTime++;
+                int totalMinutes = currentTime.toInt()+1;
+                int newOra = totalMinutes / 60;     //nuove ore
+                int newMinuti = totalMinutes % 60;  //nuovi minuti
+                currentTime = Time(newOra, newMinuti);
             }
+
+            output << "[" << futureTime.print() << "] L'orario attuale è " << futureTime.print() << ".\n";
+            currentTime = futureTime;
+
             return output.str();
         } 
     }
@@ -270,7 +282,6 @@ std::string HomeSystem::setDeviceSchedule(std::string& name, Time startTime, Tim
         return e.what();
     }
 }
-
 
 std::string HomeSystem::remove(std::string& name){
     try{
@@ -328,7 +339,7 @@ std::string HomeSystem::resetAll(){
 // **FUNZIONI AUSILIARIE**
 
 //Funzione che se metto un nome come input, ritorna il dispositivo manuale
-M HomeSystem::findM(std::string& name){ //LANCIARE ECCEZIONE
+M& HomeSystem::findM(std::string& name){ //M& chiedo se cambia qualcosa
     try{
         if (isValid(name) && isM(name)){
             for (M& m : manualDevices){
@@ -343,7 +354,7 @@ M HomeSystem::findM(std::string& name){ //LANCIARE ECCEZIONE
 }
 
 //Funzione che se metto un nome come input, ritorna il dispositivo cp
-CP HomeSystem::findCP(std::string& name){ //LANCIARE ECCEZIONE
+CP& HomeSystem::findCP(std::string& name){ 
     try{
         if (isValid(name) && !isM(name)){
             for(CP& cp : cpDevices){
@@ -379,28 +390,7 @@ Time HomeSystem::getCurrentTime(){
     return currentTime;
 }
 
-//Funzione che calcola se c'è un overload della potenza
+//Funzione che calcola se c'è un overload della potenza, vero se c'è overload, falso se non c'è
 bool HomeSystem::powerOverload(){
-    return fabs(currentPower) > POWER; //true if there's overload, false if there isn't
+    return fabs(currentPower) > POWER; //
 }
-
-/*//Funzione che rimuove un dispositivo manuale dal vettore dei dispositivi manuali attivi
-void HomeSystem::removeActiveM(M& m){
-    for (size_t i = 0; i < activeManual.size(); ++i){
-        if (activeManual[i].getName() == m.getName()){
-            activeManual.erase(activeManual.begin() + i);
-            return;
-        }
-    }
-}
-
-//Funzione che rimuove un dispositivo cp del vettore dei dispositivi cp attivi
-void HomeSystem::removeActiveCP(CP& cp){
-    for (size_t i = 0; i < activeCP.size(); ++i){
-        if (activeCP[i].getName() == cp.getName()){
-            activeCP.erase(activeCP.begin() + i);
-            return;
-        }
-    }
-}*/
-
