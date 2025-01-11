@@ -25,7 +25,7 @@ public:
     //restituisce l'orario in formato stringa HH:MM
     std::string print() const;
 
-    //restituisce l'orario corrente in formato stringa con parentesi + frase + orario
+    //restituisce l'orario corrente in formato stringa [HH:MM] + frase + orario
     std::string getPresentTime() const;
 
     //reimposta l'orario a 00:00
