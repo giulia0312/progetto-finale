@@ -46,7 +46,7 @@ bool Time::isFutureTime(int h, int min) const {
     try{
     	checkT(h, min);
     }
-    catch(std::invalid_argument e){
+    catch(const std::invalid_argument e){
     	e.what();
     }
     	
