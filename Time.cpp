@@ -140,7 +140,7 @@ bool Time::operator<(Time& orario){
         throw std::invalid_argoument("Tempo non valido");
 }
 
-Time Time::operator++(){
+/*Time Time::operator++(){
     if(orario.ora>=0 && orario.ora<24 && orario.minuti>=0 && orario.minuti<60){
         int totalMinutes = toInt()+1;
         int newOra = totalMinutes / 60;     //nuove ore
@@ -150,7 +150,7 @@ Time Time::operator++(){
     else
         throw std::invalid_argoument("Tempo non valido");
 }
-
+*/
 bool Time::operator==(Time& orario){
     if(orario.ora>=0 && orario.ora<24 && orario.minuti>=0 && orario.minuti<60){
         if(ora==orario.ora && minuti==orario.minuti)
