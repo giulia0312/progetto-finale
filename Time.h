@@ -3,7 +3,7 @@
 
 #include <string> //per std::string
 
-class Time {
+class Time{
 private:
     int ora;                     //ore attuali
     int minuti;                  //minuti attuali
@@ -22,10 +22,11 @@ public:
     void setMin(int _min);
 
     bool checkTime();
+
     //restituisce l'orario in formato stringa HH:MM
     std::string print() const;
 
-    //restituisce l'orario corrente in formato stringa [HH:MM] + frase + orario
+    //restituisce l'orario corrente in formato stringa: [HH:MM] L'orario corrente è HH:MM
     std::string getPresentTime() const;
 
     //reimposta l'orario a 00:00
@@ -40,10 +41,10 @@ public:
     bool operator<(Time& orario);
     //Time operator++();
     bool operator==(Time& orario);
-};
+};//Time
 
     //verifica la validità dell'orario (range 00:00 - 23:59)
-    static bool checkTime(int h, int min);
+    bool checkT(int h, int min);
 
     //controlla se il formato Time è di tipo hh:mm
     static bool checkFormat(std::string orario);
