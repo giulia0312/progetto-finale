@@ -25,7 +25,11 @@ class HomeSystem {
       Time currentTime;                   //Variabile che considera il tempo attuale
       Time futureTime;                    //Variabile che considera il tempo a cui voglio andare
 
+
+      float getTotalPower();
       bool powerOverload();
+      void removeActiveM(M m);
+      void removeActiveCP(CP cp);
       
       public:
 
@@ -35,7 +39,7 @@ class HomeSystem {
             //Funzione che accende il dispositivo, sia CP che M
             std::string setOn(std::string& name); 
 
-            //Funzione che spegne il dispositivo, sia Cp che M
+            //Funzione che spegne il dispositivo, sia CP che M
             std::string setOff(std::string& name);
                         
             /*Funzione che mostra la lista di tutti i dispositivi, attivi e inattivi, con la produzione/consumo 
@@ -49,7 +53,7 @@ class HomeSystem {
             std::string setTime(Time futureTime);
 
             //Funzione che imposta l'orario di accensione e spegnimento solo per i dispositivi M
-            std::string setDeviceSchedule(std::string& name, Time startTime, Time stopTime);
+            std::string setDeviceSchedule(M& mDevice, Time start, Time stop);
             
             //Funzione che rimuove il timer associato a un dispositivo
             std::string remove(std::string& name);
@@ -66,22 +70,19 @@ class HomeSystem {
             std::string resetAll();
 
             //Funzione che calcola la potenza totale
-            float getTotalPower();
-
-            //Funzione che restituisce il currentTime
-            Time getCurrentTime();
+            float HomeSystem::getTotalPower();
 
             //Funzione che calcola se c'è overload della potenza
-            bool checkPowerOverload();
+            bool HomeSystem::checkPowerOverload();
 
             //Funzione che rimuove un dispositvo M dalla lista dei dispositivi M attivi, una volta spento
-            void removeActiveM(M m);
+            void HomeSystem::removeActiveM(M m);
 
             //Funzione che rimuove un dispositivo CP dalla lista dei dispositivi CP attivi, una volta spento
-            void removeActiveCP(CP cp);
+            void HomeSystem::removeActiveCP(CP cp);
             
             //Funzione che mostra lo stato di un dispositivo
-            std::string showStatus(std::string& name);
+            std::string HomeSystem::showStatus(std::string& name);
             
             //Funzione che, dato il nome, cerca e resistuisce un dispositivo M
             M& findM(std::string& name);
