@@ -38,18 +38,21 @@ void Time::setMin(int _min){
 }
 
 bool Time::isFutureTime(int h, int min) const {
-    checkTime(h, min);
+    if(checkTime(h, min)){
     int futureTime = h * 60 + min;
     int presentTime = ora * 60 + minuti;
 
     return futureTime > presentTime;
+    }
+    else
+        return 
 }
 
 bool Time::checkTime(){
     if((ora >= 0 && ora < 24) && (minuti >= 0 && minuti < 60))
         return true;
     else
-        throw std::invalid_argoument("Tempo non valido");
+        throw std::invalid_argument("Tempo non valido");
 }
 
 //restituisce l'orario in formato stringa
@@ -96,7 +99,7 @@ Time Time::operator+(Time& orario) {
         return Time(newOra, newMinuti);
     }
     else
-        throw std::invalid_argoument("Tempo non valido");
+        throw std::invalid_argument("Tempo non valido");
 }
 
 //overload dell'operator -
@@ -119,7 +122,7 @@ Time Time::operator-(Time& orario) {
         return Time(newOra, newMinuti);
     }
     else
-        throw std::invalid_argoument("Tempo non valido");
+        throw std::invalid_argument("Tempo non valido");
 }
 
 //overload dell'operator <
@@ -137,7 +140,7 @@ bool Time::operator<(Time& orario){
         return false;
     }
     else
-        throw std::invalid_argoument("Tempo non valido");
+        throw std::invalid_argument("Tempo non valido");
 }
 
 /*Time Time::operator++(){
@@ -148,7 +151,7 @@ bool Time::operator<(Time& orario){
         return Time(newOra, newMinuti);
     }
     else
-        throw std::invalid_argoument("Tempo non valido");
+        throw std::invalid_argument("Tempo non valido");
 }
 */
 bool Time::operator==(Time& orario){
@@ -158,7 +161,7 @@ bool Time::operator==(Time& orario){
         return false;
     }
     else
-        throw std::invalid_argoument("Tempo non valido");
+        throw std::invalid_argument("Tempo non valido");
 }
 
 //verifica la validità dell'orario
