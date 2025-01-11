@@ -82,13 +82,15 @@ int main() {
                         }
                         else if(checkFormat(command3)){
                             if(words.size() == 3){   //start
-                                m.setStartTime(command3);
+                                m.setStartTime(command3);   //??startTime o timerStart??
                             }
-                            else{   //start + stop
+                            else{   //start + stop : imposta il timer
                                 command4 = words.at(3); //salva la quarta parola del comando
                                 if(checkFormat(command4)){
-                                    m.setStartTime(command3);
-                                    m.setStopTime(command4);
+                                    Time start_t(command3);
+                                    Time stop_t(command3);
+                                    std::string s = hs.setDeviceSchedule(m, start_t, stop_t);
+                                    logInteraction(logFile, s);
                                 }
                             }
                         }
@@ -111,17 +113,13 @@ int main() {
                                 cp.setStartTime(command3);
                             }
                             else{   //start + stop
-                                command4 = words.at(3); //salva la quarta parola del comando
-                                if(checkFormat(command4)){
-                                    cp.setStartTime(command3);
-                                    cp.setStopTime(command4);
-                                }
+                                logInteraction(logFile, "Non è possibile impostare l'orario di spegnimento per dispositivi a Ciclo Prefissato.");
                             }
                         }
                         else
                             logInteraction(logFile, "Il comando non esiste...");
                     }
-                } 
+                }
                 else
                     logInteraction(logFile, "Il dispositivo non esiste...");
             }
@@ -186,8 +184,8 @@ int main() {
             std::vector<std::string> words = wordSeparator(input);
 
             if (words.size() == 2) {
-                (hs.getCurrentTime()).reset();  //!!!!DA CONTROLLARE
-                logInteraction(logFile, "Orario resettato.\n"); //!!!COSA STAMPA RESET IN HOMESYSTEM??
+                std::string s = hs.resetTime();
+                logInteraction(logFile, s);
             }
         }
             

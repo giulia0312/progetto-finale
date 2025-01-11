@@ -1,5 +1,4 @@
-#include "HomeSystem.h"        
-#include "Device.h"
+#include "HomeSystem.h"
 #include "CP.h"
 #include "M.h"
 #include "Time.h"
@@ -10,17 +9,11 @@
 #include <cmath>
 #include <vector>
 
-// ** CLASSE HOMESYSTEM **
-
 /*Inizializzazione del Costruttore, si mette il limite massimo di potenza che si può asssorbire
 rete, fornito in fase di inizializzazione del sistema, pari a 3,5 kW*/
 HomeSystem::HomeSystem(const float maxPower)
-    : POWER(maxPower), currentPower(0)  
-    
+    : POWER{maxPower}, currentPower{0}, currentTime{0, 0}
 {
-    std::vector<M> manualDevices;
-    std::vector<CP> cpDevices;
-
     manualDevices = {
         M(Device::Id::FV, "Fotovoltaico"),
         M(Device::Id::FR, "Frigorifero"),
@@ -36,6 +29,10 @@ HomeSystem::HomeSystem(const float maxPower)
         CP(Device::Id::TP, "Tapparelle elettriche"),
         CP(Device::Id::TV, "Televisore")
     };
+}
+
+Time HomeSystem::getCurrentTime(){
+    return currentTime;
 }
 
 std::string HomeSystem::setOn(std::string& name){
@@ -327,6 +324,7 @@ std::string HomeSystem::remove(std::string& name){
 
 std::string HomeSystem::resetTime(){
     currentTime.reset();
+
     for (M& m : activeM){
         m.turnOff(currentTime);
     }
@@ -334,34 +332,36 @@ std::string HomeSystem::resetTime(){
         cp.turnOff(currentTime);
     }
 
-    return "Orario resettato a 00:00 e tutti i dispositivi sono stati spenti.\n";
+    return currentTime.getPresentTime();    //l'orario attuale è 00:00
 }
 
 std::string HomeSystem::resetTimers(){
+    std::ostringstream output;
     for (M& m : manualDevices){
         m.removeTimer();
+        output << "[" + currentTime.print() << "] Rimosso il timer dal dispositivo " << m.getName() << ".\n";
     }
     for (CP& cp : cpDevices){
         cp.removeTimer();
+        cp.removeTimer();
+        output << "[" + currentTime.print() << "] Rimosso il timer dal dispositivo " << cp.getName() << ".\n";
     }
 
-    return "Tutti i timer sono stati rimossi.\n";
+    return output.str();
 }
 
 std::string HomeSystem::resetAll(){ 
-    resetTime();
-    resetTimers();
+    std::ostringstream output;
+    output << resetTime();  //orario a 00:00 e tutti i dispositivi spenti
+    output << resetTimers();    //rimossi i timer di tutti i dispositivi
 
-    return "Tutti i dispositivi sono stati resettati!\n";
+    return output.str();
 }
 
-
-// **FUNZIONI AUSILIARIE**
-
-//Funzione che se metto un nome come input, ritorna il dispositivo manuale
-M& HomeSystem::findM(std::string& name){ //M& chiedo se cambia qualcosa
+// ** FUNZIONI AUSILIARIE **
+M& HomeSystem::findM(std::string& name){
     try{
-        if (isValid(name) && isM(name)){
+        if (isM(name)){ //isM(string) controlla già la validità
             for (M& m : manualDevices){
                 if (m.getName() == name)
                     return m;
@@ -373,10 +373,9 @@ M& HomeSystem::findM(std::string& name){ //M& chiedo se cambia qualcosa
     }
 }
 
-//Funzione che se metto un nome come input, ritorna il dispositivo cp
 CP& HomeSystem::findCP(std::string& name){ 
     try{
-        if (isValid(name) && !isM(name)){
+        if (!isM(name)){
             for(CP& cp : cpDevices){
                 if(cp.getName() == name)
                     return cp;
@@ -388,15 +387,16 @@ CP& HomeSystem::findCP(std::string& name){
     }
 }
 
-//Funzione che calcola la potenza totale
+// ** FUNZIONI PRIVATE **
 float HomeSystem::getTotalPower(){
     float totalPower = 0.0;
-    for (M m : activeM){
+
+    for (M& m : activeM){
         if (m.is_on()){
             totalPower += m.getPower();
         }
     }
-    for (CP cp : activeCP){
+    for (CP& cp : activeCP){
         if (cp.is_on()){
             totalPower += cp.getPower();
         }
@@ -405,7 +405,6 @@ float HomeSystem::getTotalPower(){
     return totalPower;
 }
 
-//Funzione che calcola se c'è un overload della potenza, vero se c'è overload, falso se non c'è
 bool HomeSystem::powerOverload(){
-    return fabs(currentPower) > POWER; //
+    return fabs(currentPower) > POWER;
 }
