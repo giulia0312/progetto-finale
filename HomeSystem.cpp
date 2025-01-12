@@ -53,9 +53,8 @@ std::string HomeSystem::setOn(std::string& name){
                     if (powerOverload()){
                         m.turnOff(currentTime); 
                         currentPower -= m.getPower();
-                        activeM.pop_back();
-                        //!!!!CONTROLLA: perché in questo caso non va a buon fine l'accensione
-                        return "[" + currentTime.print() + "] Il dispositivo '" + m.getName() + "' si è spento, perché è stata raggiunta la potenza massima.\n";
+                        removeActiveM(m);
+                        return "[" + currentTime.print() + "] Non è stato possibile accendere il dispositivo '" + m.getName() + "' perché è stata raggiunta la potenza massima.\n";
                     }
                     return "[" + currentTime.print() + "] Il dispositivo '" + name + "' si è acceso.\n";
                 }
@@ -73,7 +72,7 @@ std::string HomeSystem::setOn(std::string& name){
                     if (powerOverload()){
                         cp.turnOff(currentTime); 
                         currentPower -= cp.getPower();
-                        activeCP.pop_back();
+                        removeActiveCP(cp);
                         return "[" + currentTime.print() + "] Il dispositivo '" + cp.getName() + "' si è spento, perché è stata raggiunta la potenza massima.\n";
                     }
                     return "[" + currentTime.print() + "] Il dispositivo '" + name + "' si è acceso.\n";
@@ -364,7 +363,7 @@ std::string HomeSystem::resetTimers(){
 
 std::string HomeSystem::resetAll(){ 
     std::ostringstream output;
-    output << resetTime();  //orario a 00:00 e tutti i dispositivi spenti
+    output << resetTime();      //orario a 00:00 e tutti i dispositivi spenti
     output << resetTimers();    //rimossi i timer di tutti i dispositivi
 
     return output.str();
