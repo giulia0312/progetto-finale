@@ -339,23 +339,6 @@ std::string HomeSystem::resetTime(){
         removeActiveCP(cp);
     }
 
-    /*O IMPLEMENTATO COSì OPPURE PENSAVO A UNA ROBA DEL GENERE
-
-    while (!activeM.empty()) {
-        M& m = activeM.back();         // Prendi l'ultimo dispositivo attivo
-        m.turnOff(currentTime);        // Spegnilo
-        removeActiveM(m);              // Rimuovilo dal vettore
-    }
-
-    while (!activeCP.empty()) {
-        CP& cp = activeCP.back();      // Prendi l'ultimo dispositivo attivo
-        cp.turnOff(currentTime);       // Spegnilo
-        removeActiveCP(cp);            // Rimuovilo dal vettore
-    }
-
-    return "[" + currentTime.print() + "] L'orario è stato resettato a 00:00, e tutti i dispositivi sono stati spenti.\n";
-}*/
-
     return currentTime.getPresentTime();    //l'orario attuale è 00:00
 }
 
