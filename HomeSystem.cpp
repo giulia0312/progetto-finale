@@ -37,7 +37,7 @@ Time HomeSystem::getCurrentTime(){
 
 std::string HomeSystem::setOn(std::string& name){
     try{
-        if (isValid(name)){ //findM
+        if (isValid(name)){
             // Cerca nei dispositivi M
             for (M& m : manualDevices){
                 if (m.getName() == name){
@@ -114,6 +114,32 @@ std::string HomeSystem::setOff(std::string& name){
         }  
     }
     catch (const std::exception& e){
+        return e.what();
+    }
+}
+
+std::string HomeSystem::setDeviceSchedule(M& m, Time startTimer, Time stopTimer){
+    return "[" + currentTime.print() + "]" + m.setTimer(startTimer, stopTimer);
+}
+
+std::string HomeSystem::remove(std::string& name){
+    try{
+        if(isValid(name)){
+            for (M& m : manualDevices){
+                if (m.getName() == name){
+                    m.removeTimer();
+                    return "[" + currentTime.print() + "] Rimosso il timer dal dispositivo " + m.getName() + ".\n";
+                }
+            }
+            for (CP& cp : cpDevices){
+                if (cp.getName() == name){
+                    cp.removeTimer();
+                    return "[" + currentTime.print() + "] Rimosso il timer dal dispositivo " + cp.getName() + ".\n";
+                }
+            }
+        } 
+    }
+    catch (const std::invalid_argument& e){
         return e.what();
     }
 }
@@ -296,43 +322,27 @@ std::string HomeSystem::setTime(Time futureTime){
     }
 }
 
-std::string HomeSystem::setDeviceSchedule(M& mDevice, Time startTimer, Time stopTimer){
-    return "[" + currentTime.print() + "]" + mDevice.setTimer(startTimer, stopTimer);
-}
-
-std::string HomeSystem::remove(std::string& name){
-    try{
-        if(isValid(name)){
-            for (M& m : manualDevices){
-                if (m.getName() == name){
-                    m.removeTimer();
-                    return "[" + currentTime.print() + "] Rimosso il timer dal dispositivo " + m.getName() + ".\n";
-                }
-            }
-            for (CP& cp : cpDevices){
-                if (cp.getName() == name){
-                    cp.removeTimer();
-                    return "[" + currentTime.print() + "] Rimosso il timer dal dispositivo " + cp.getName() + ".\n";
-                }
-            }
-        } 
-    }
-    catch (const std::invalid_argument& e){
-        return e.what();
-    }
-}
-
 std::string HomeSystem::resetTime(){
     currentTime.reset();
+    std::ostringstream output;
 
     for (M& m : activeM){
         m.turnOff(currentTime);
+        output << "[" << currentTime.print() << "] Il dispositivo '" << m.getName() << "' si è spento.\n";
     }
     for (CP& cp : activeCP){
         cp.turnOff(currentTime);
+        output << "[" << currentTime.print() << "] Il dispositivo '" << cp.getName() << "' si è spento.\n";
     }
 
-    return currentTime.getPresentTime();    //l'orario attuale è 00:00
+    for(M& m : activeM){
+        removeActiveM(m);
+    }
+    for(CP& cp : activeCP){
+        removeActiveCP(cp);
+    }
+
+    return output.str();   //l'orario attuale è 00:00
 }
 
 std::string HomeSystem::resetTimers(){
@@ -403,6 +413,24 @@ float HomeSystem::getTotalPower(){
     }
 
     return totalPower;
+}
+
+void HomeSystem::removeActiveM(M& m){
+    for (size_t i = 0; i < activeM.size(); ++i){
+        if (activeM[i].getName() == m.getName()){
+            activeM.erase(activeM.begin() + i);
+            return;
+        }
+    }
+}
+
+void HomeSystem::removeActiveCP(CP& cp){
+    for (int i = 0; i < activeCP.size(); ++i){ //CHIEDERE PERCHè size_t
+        if (activeCP[i].getName() == cp.getName()){
+            activeCP.erase(activeCP.begin() + i);
+            return;
+        }
+    }
 }
 
 bool HomeSystem::powerOverload(){
