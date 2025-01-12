@@ -50,13 +50,14 @@ bool Time::checkTime(){
 }
 
 
-bool Time::isFutureTime(Time orario) const {
+bool Time::isFutureTime(Time orario){
     try{
     	checkTime();
         orario.checkTime();
     }
     catch(const std::invalid_argument e){
-    	e.what();
+    	std::cerr << e.what() << std::endl;
+    	return false;
     }
     	
     int futureTime = orario.toInt();
