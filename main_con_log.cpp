@@ -22,6 +22,11 @@ void logInteraction(std::ofstream& logFile, const std::string& message) {
     logFile << message << std::endl;    //salva nel file di log
 }
 
+void logInteraction(std::ofstream& logFile, const std::string& message) {
+    std::cout << message;  // Mostra nel terminale
+    logFile << message;    // Salva nel file di log
+}
+
 int main() {
     HomeSystem hs(3.5);
     std::ofstream logFile("log.txt");  //apertura del file di log
