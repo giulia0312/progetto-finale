@@ -20,9 +20,9 @@ class HomeSystem {
       const float POWER;                  //Potenza del sistema di 3,5 kW
       float currentPower;                 //Considera la potenza usata ogni volta che si attiva un elettrodomestico
       Time currentTime;                   //Considera il tempo attuale
-      
-      public:
 
+
+      public:
       //Costruttore
       HomeSystem(const float power);
 
