@@ -78,7 +78,7 @@ std::string Time::print() const {
 
 //restituisce l'orario attuale  [HH:MM] L'orario attuale è HH:MM
 std::string Time::getPresentTime() const {
-    return "[" + print() + "] L'orario attuale è " + print();
+    return "[" + print() + "] L'orario attuale è " + print() <<endl;
 }
 
 
