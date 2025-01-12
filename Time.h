@@ -9,6 +9,9 @@ private:
     int minuti;                  //minuti attuali
     std::string presentTime;     //orario corrente in formato stringa
 
+    //verifica se l'orario fornito è nel futuro rispetto a quello corrente
+    bool isFutureTime(int h, int min) const;
+
 public:
     //costruttori
     Time();
@@ -18,10 +21,8 @@ public:
     void setH(int _h);
     void setMin(int _min);
 
+    //controlla se le ore e minuti rispettino il range corretto
     bool checkTime();
-
-    //verifica se l'orario fornito è nel futuro rispetto a quello corrente
-    bool isFutureTime(int h, int min) const;
 
     //restituisce l'orario in formato stringa HH:MM
     std::string print() const;
