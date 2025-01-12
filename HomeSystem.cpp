@@ -324,7 +324,7 @@ std::string HomeSystem::setTime(Time futureTime){
 
 std::string HomeSystem::resetTime(){
     currentTime.reset();
-
+    
     for (M& m : activeM){
         m.turnOff(currentTime);
     }
