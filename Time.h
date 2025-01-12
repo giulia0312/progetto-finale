@@ -10,7 +10,7 @@ private:
     std::string presentTime;     //orario corrente in formato stringa
 
     //verifica se l'orario fornito è nel futuro rispetto a quello corrente
-    bool isFutureTime(int h, int min) const;
+    bool isFutureTime(Time orario);
 
 public:
     //costruttori
