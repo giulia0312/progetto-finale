@@ -8,6 +8,8 @@ class M : public Device{
     public:
     M(Id id, const std::string& n);
 
+    std::string setTimer(Time t_start, Time t_stop);
+
     //restituisce false
     bool isM();
 };
