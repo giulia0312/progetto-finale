@@ -97,95 +97,105 @@ int Time::toInt(){
 
 
 //overload dell'operator +
-Time Time::operator+(Time& orario) { 
-    if(orario.checkTime()){
-        //somma deii minuti
-        int totalMinutes = this->toInt() + orario.toInt();
-        
-        //calcolo delle nuove ore e minuti
-        int newOra = totalMinutes / 60;    //nuove ore
-        int newMinuti = totalMinutes % 60; //nuovi minuti
-        
-        if (newOra >= 24) {
-            newOra = 0;
-            newMinuti = 0;
-        }
-
-        //restituisce un nuovo oggetto Time come risultato
-        return Time(newOra, newMinuti);
+Time Time::operator+(Time& orario) {
+    try{
+	    checkTime();
     }
-        
-    else
-        throw std::invalid_argument("Tempo non valido");
+    catch(const std::invalid_argument e){
+    	std::cerr << e.what() << std::endl;
+    }
+
+    //somma deii minuti
+    int totalMinutes = this->toInt() + orario.toInt();
+       
+    //calcolo delle nuove ore e minuti
+    int newOra = totalMinutes / 60;    //nuove ore
+    int newMinuti = totalMinutes % 60; //nuovi minuti
+    
+    if (newOra >= 24) {
+        newOra = 0;
+        newMinuti = 0;
+    }
+
+    //restituisce un nuovo oggetto Time come risultato
+    return Time(newOra, newMinuti);
 }
 
 
 //overload dell'operator -
 Time Time::operator-(Time& orario) {
-    if(orario.checkTime()){
-        
-        //sottrarre i minuti totali da entrambi gli orari
-        int totalMinutes1 = this->toInt();        //minuti totali dell'orario corrente (this)
-        int totalMinutes2 = orario.toInt();       //minuti totali dell'orario passato come parametro
-    
-        int difference = totalMinutes1 - totalMinutes2;
-        if (difference < 0) {
-            difference += 24 * 60;              //aggiungo 24 ore nel caso in cui la differenza fosse negativa
-        }
-        
-        //calcolo delle nuove ore e minuti
-        int newOra = difference / 60;           //nuove ore
-        int newMinuti = difference % 60;        //nuovi minuti
-    
-        //restituiamo il risultato come un nuovo oggetto Time
-        return Time(newOra, newMinuti);
+    try{
+	    checkTime();
+    }
+    catch(const std::invalid_argument e){
+    	std::cerr << e.what() << std::endl;
     }
         
-    else
-        throw std::invalid_argument("Tempo non valido");
+    //sottrarre i minuti totali da entrambi gli orari
+    int totalMinutes1 = this->toInt();        //minuti totali dell'orario corrente (this)
+    int totalMinutes2 = orario.toInt();       //minuti totali dell'orario passato come parametro
+    
+    int difference = totalMinutes1 - totalMinutes2;
+    if (difference < 0) {
+        difference += 24 * 60;              //aggiungo 24 ore nel caso in cui la differenza fosse negativa
+    }
+        
+    //calcolo delle nuove ore e minuti
+    int newOra = difference / 60;           //nuove ore
+    int newMinuti = difference % 60;        //nuovi minuti
+    
+    //restituiamo il risultato come un nuovo oggetto Time
+    return Time(newOra, newMinuti);
 }
 
 
 //overload dell'operator <
 bool Time::operator<(Time& orario){
-    if(orario.checkTime()){
-        //sottrarre i minuti totali da entrambi gli orari
-        int totalMinutes1 = this->toInt();         //minuti totali dell'orario corrente (this)
-        int totalMinutes2 = orario.toInt();        //minuti totali dell'orario passato come parametro
+    try{
+	    checkTime();
+    }
+    catch(const std::invalid_argument e){
+    	std::cerr << e.what() << std::endl;
+    }
     
-        int difference = totalMinutes1 - totalMinutes2;
-        if (difference < 0) {
-              return true;
-        }
-        
-        return false;
+    //sottrarre i minuti totali da entrambi gli orari
+    int totalMinutes1 = this->toInt();         //minuti totali dell'orario corrente (this)
+    int totalMinutes2 = orario.toInt();        //minuti totali dell'orario passato come parametro
+    
+    int difference = totalMinutes1 - totalMinutes2;
+    if (difference < 0) {
+        return true;
     }
         
-    else
-        throw std::invalid_argument("Tempo non valido");
+    return false;
 }
 
 
 /*Time Time::operator++(){
-    if(orario.checkTime()){
-        int totalMinutes = toInt()+1;
-        int newOra = totalMinutes / 60;     //nuove ore
-        int newMinuti = totalMinutes % 60;  //nuovi minuti
-        return Time(newOra, newMinuti);
+    try{
+	    checkTime();
     }
-    else
-        throw std::invalid_argument("Tempo non valido");
+    catch(const std::invalid_argument e){
+    	std::cerr << e.what() << std::endl;
+    }
+    int totalMinutes = toInt()+1;
+    int newOra = totalMinutes / 60;     //nuove ore
+    int newMinuti = totalMinutes % 60;  //nuovi minuti
+    return Time(newOra, newMinuti);
+    
 }
 */
 
 bool Time::operator==(Time& orario){
-    if(orario.checkTime()){
-        if(ora==orario.ora && minuti==orario.minuti)
-            return true;
-        return false;
+    try{
+	    checkTime();
     }
-    else
-        throw std::invalid_argument("Tempo non valido");
+    catch(const std::invalid_argument e){
+    	std::cerr << e.what() << std::endl;
+    }
+    if(ora==orario.ora && minuti==orario.minuti)
+        return true;
+    return false;
 }
 
 //verifica la validità dell'orario
