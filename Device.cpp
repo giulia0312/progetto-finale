@@ -1,6 +1,7 @@
 #include "Device.h"
 
 #include <iostream>
+#include <stdexcept>
 
 Device::Device(Id id, const std::string& n){
     name = n;
@@ -16,16 +17,42 @@ std::string Device::getID(){
 float Device::getPower(){
     return power;
 }
+Time Device::getStartTime(){
+    return startTime;
+}
+Time Device::getStopTime(){
+    return stopTime;
+}
+Time Device::getTimerStart(){
+    return timerStart;
+}
+Time Device::getTimerStop(){
+    return timerStop;
+}
 
 void Device::setStartTime(Time t){
     startTime = t;
 }
-
-void Device::turnOn(){
-    isOn = true;
+void Device::setStopTime(Time t){
+    stopTime = t;
 }
-void Device::turnOff(){
+std::string Device::setTimerStart(Time t){
+    timerStart = t;
+    return "Impostato un timer di accensione per il dispositivo '" + getName() + "' alle " + t.print();
+}
+
+void Device::removeTimer(){
+    timerStart.reset();
+    timerStop.reset();
+}
+
+void Device::turnOn(Time t){
+    isOn = true;
+    setStartTime(t);
+}
+void Device::turnOff(Time t){
     isOn = false;
+    setStopTime(t);
 }
 bool Device::is_on(){
     return isOn;

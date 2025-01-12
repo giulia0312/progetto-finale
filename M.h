@@ -7,11 +7,10 @@
 class M : public Device{
     public:
     M(Id id, const std::string& n);
-    
-    void setStopTime(Time t);
 
-    void removeTimer();
+    std::string setTimer(Time t_start, Time t_stop);
 
+    //restituisce false
     bool isM();
 };
 

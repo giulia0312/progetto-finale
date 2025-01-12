@@ -23,12 +23,11 @@ M::M(Id id, const std::string& n) : Device(id, n) {
         throw std::invalid_argument("Il dispositivo non è disponibile.");
 }
 
-void M::setStopTime(Time t){
-    stopTime = t;
-}
+std::string M::setTimer(Time t_start, Time t_stop){
+    timerStart = t_start;
+    timerStop = t_stop;
 
-void M::removeTimer(){
-    //resetta startTime e stopTime
+    return "Impostato un timer per il dispositivo '" + getName() + "' dalle [" + t_start.print() + "] alle " + t_stop.print();
 }
 
 bool M::isM(){

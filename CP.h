@@ -13,10 +13,9 @@ class CP : public Device{
     Time getCycleDuration();
     
     //imposta l'orario d'inizio e di conseguenza anche di fine (in base al cycleDuration)
-    void setStartTime(Time t);
+    std::string setTimerStart(Time t);
     
-    void removeTimer();
-
+    //restituisce false
     bool isM();
 };
 

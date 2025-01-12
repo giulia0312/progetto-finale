@@ -1,17 +1,11 @@
 #ifndef HOMESYSTEM_H
 #define HOMESYSTEM_H
 
-#include "Device.h"
 #include "CP.h"
 #include "M.h"
-#include "Time.h"
+#include "MyTime.h"
 
 #include <vector>
-#include <string>
-
-
-// ** EXCEPTION CLASS **, se ce n'è bisogno
-
 
 class HomeSystem {
 
@@ -21,92 +15,69 @@ class HomeSystem {
       std::vector<CP> activeCP;
 
       const float POWER;                  //Potenza del sistema di 3,5 kW
-      float currentPower;                 //Variabile che considera la potenza usata ogni volta che si attiva un elettrodomestico
-      Time currentTime;                   //Variabile che considera il tempo attuale
+      float currentPower;                 //Considera la potenza usata ogni volta che si attiva un elettrodomestico
+      Time currentTime;                   //Considera il tempo attuale
 
-      float getTotalPower();
-      bool powerOverload();
-      void removeActiveM(M m);
-      void removeActiveCP(CP cp);
-      
+
       public:
-            //Costruttore
-            HomeSystem(const float power);
+      //Costruttore
+      HomeSystem(const float power);
 
-            //Funzione che accende il dispositivo, sia CP che M
-            std::string setOn(std::string& name); 
+      //Funzione che restituisce il currentTime
+      Time getCurrentTime();
 
-            //Funzione che spegne il dispositivo, sia Cp che M
-            std::string setOff(std::string name);
+      //Accende il dispositivo, sia CP che M
+      std::string setOn(std::string& name); 
+
+      //Spegne il dispositivo, sia CP che M
+      std::string setOff(std::string& name);
+            
+      //Imposta l'orario di accensione e spegnimento solo per i dispositivi M
+      std::string setDeviceSchedule(M& m, Time startTime, Time stopTime);
+            
+      //Rimuove il timer associato a un dispositivo
+      std::string remove(std::string& name);
                         
-            /*Funzione che mostra la lista di tutti i dispositivi, attivi e inattivi, con la produzione/consumo 
-            di energia di ogni dispositivo dalle ore 00:00 al momento di invio del comando*/
-            std::string show();                      
+      //Mostra la lista di tutti i dispositivi con la produzione/consumo di energia
+      //di ognuno dalle 00:00 all'invio del comando.
+      //Inoltre mostra la produzione/consumo totale del sistema.
+      std::string show();                      
             
-            //Funzione che mostra la produzione/consumo di energia di un dispositivo specifico
-            std::string show(std::string name);
+      //Mostra la produzione/consumo di energia di un dispositivo, dato il nome
+      std::string show(std::string& name);
 
-            //Funzione che va a una specifica ora del giorno
-            std::string setTime(Time goToTime);
+      //Fa avanzare il tempo, a passi di un minuto, fino a futureTime
+      std::string setTime(Time futureTime);
 
-            //Funzione che imposta l'orario di accensione e spegnimento solo per i dispositivi M
-            std::string setDeviceSchedule(std::string name, Time start, Time stop);
+      //Resetta il tempo del sistema (a 00:00), riporta tutti i dispositivi alle condizioni
+      //iniziali. Eventuali timer vengono mantenuti.
+      std::string resetTime();
+
+      //Rimuove i timer da tutti i dispositivi, tutti i dispositivi rimangono nel 
+      //loro stato attuale, acceso o spento            
+      std::string resetTimers();
+
+      //Riporta il sistema alle condizioni iniziali, il tempo è resettato e 
+      //tutti i timer sono rimossi.Tutti i dispositivi vengono spenti.
+      std::string resetAll();
             
-            //Funzione che rimuove il timer associato a un dispositivo
-            std::string remove(std::string name);
+      //Cerca e resistuisce un dispositivo M, dato il nome.
+      M& findM(std::string& name);
 
-            /*Funzione che resetta il tempo del sistema, riportando il tempo alle ore 00:00, riporta tutti i dispositivi 
-            alle condizioni iniziali.Qualunque timer aggiunto dopo l'avvio del sistema sono mantenuti*/
-            std::string resetTime();
-
-            //Funzione che rimuove i timer da tutti i dispositivi, tutti i dispositivi rimangono nel loro stato attuale, acceso o spento
-            std::string resetTimers();
-
-            /*Funzione che riporta il sistema alle condizioni iniziali, il tempo è impostato alle ore 00:00 e tutti i timer sono rimossi. 
-            Tutti i dispositivi vengono spenti*/
-            std::string resetAll();
-
-            //Funzione che calcola la potenza totale
-            float getTotalPower();
-
-            Time getCurrentTime();
-
-            //Funzione che calcola se c'è overload della potenza
-            bool checkPowerOverload();
-
-            //Funzione che rimuove un dispositvo M dalla lista dei dispositivi M attivi, una volta spento
-            void removeActiveM(M m);
-
-            //Funzione che rimuove un dispositivo CP dalla lista dei dispositivi CP attivi, una volta spento
-            void removeActiveCP(CP cp);
+      //Cerca e resistuisce un dispositivo CP, dato il nome.
+      CP& findCP(std::string& name);
             
-            //Funzione che mostra lo stato di un dispositivo
-            std::string showStatus(std::string name);
+      //Calcola la potenza totale
+      float getTotalPower();
+
+      //Rimuove un dispositvo M dalla lista dei dispositivi M attivi, una volta spento
+      void removeActiveM(M& m);
+
+      //Rimuove un dispositivo CP dalla lista dei dispositivi CP attivi, una volta spento
+      void removeActiveCP(CP& cp);
             
-            //Funzione che, dato il nome, cerca e resistuisce un dispositivo M
-            M findM(std::string name);
-
-            //Funzione che, dato il nome, cerca e resistuisce un dispositivo CP
-            CP findCP(std::string name);
-
-            /*PER CLASSE DEVICE MI SERVIREBBE IMPLEMETNATAT QUESTA FUNZIONE removeTimer()
-            che mi rimuove tutti i timer associati a un dispositivo
-             class Device {
-             Time startTime;
-            Time stopTime;
-             bool hasStartTime = false;
-            bool hasStopTime = false;
-
-            public:
-             void removeTimer() {
-                  hasStartTime = false;
-                   hasStopTime = false;
-            }
-            così posso usarlo per remove
-
-            e una funzione ShowStatus() che ritorna il nome di un Device, se è attivo o no, e la potenza
-};
-*/
+      //Calcola se c'è overload della potenza
+      bool powerOverload();           
 };
 
 #endif //HOMESYSTEM_H

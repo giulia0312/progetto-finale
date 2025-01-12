@@ -41,15 +41,12 @@ Time CP::getCycleDuration(){
     return cycleDuration;
 }
 
-void CP::setStartTime(Time t){
-    startTime = t;
-    stopTime = t + cycleDuration;
+std::string CP::setTimerStart(Time t){
+    timerStart = t;
+    timerStop = t + cycleDuration;
+    return "Impostato un timer di accensione per il dispositivo '" + getName() + "' alle " + t.print();
 }
 
-void removeTimer(){
-    //resetta startTime
-}
-
-bool isM(){
+bool CP::isM(){
     return false;
 }
