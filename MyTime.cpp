@@ -229,16 +229,9 @@ bool checkFormat(std::string orario){
             }
             return true;
         }
-            
-        else{
-            std::cout << "Formato orario errato" << std::endl;
-            return false;
-        }
-        
-    }
-        
+    }    
     else{
-        std::cout << "La stringa non ha la lunghezza corretta" << std::endl;
+        std::cout << "Formato orario errato" << std::endl;
         return false;
     }
 }

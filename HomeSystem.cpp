@@ -19,7 +19,7 @@ HomeSystem::HomeSystem(const float maxPower)
     manualDevices = {
         M(Device::Id::FV, "Fotovoltaico"),
         M(Device::Id::FR, "Frigorifero"),
-        M(Device::Id::TS, "Pompa di calore con termostato"),
+        M(Device::Id::TS, "Termostato"),
         M(Device::Id::SB, "Scaldabagno")
     };
 
@@ -28,7 +28,7 @@ HomeSystem::HomeSystem(const float maxPower)
         CP(Device::Id::LT, "Lavatrice"),
         CP(Device::Id::LS, "Lavastoviglie"),
         CP(Device::Id::FM, "Microonde"),
-        CP(Device::Id::TP, "Tapparelle elettriche"),
+        CP(Device::Id::TP, "Tapparelle"),
         CP(Device::Id::TV, "Televisore")
     };
 }
@@ -125,7 +125,7 @@ std::string HomeSystem::setOff(std::string& name){
 }
 
 std::string HomeSystem::setDeviceSchedule(M& m, Time startTimer, Time stopTimer){
-    return "[" + currentTime.print() + "]" + m.setTimer(startTimer, stopTimer);
+    return "[" + currentTime.print() + "] " + m.setTimer(startTimer, stopTimer);
 }
 
 std::string HomeSystem::remove(std::string& name){
@@ -186,17 +186,15 @@ std::string HomeSystem::show(){
     }
     //dispositivi a Ciclo Prefissato
     for (CP& cp : cpDevices){
-        if (cp.is_on()){
-            if((cp.getStartTime() + cp.getCycleDuration()) < currentTime){
-                float e = (cp.getPower()*(cp.getCycleDuration()).toInt()) / 60;
-                energyConsumed += e;
-                output1 << " - Il dispositivo: '" << cp.getName() << "' ha consumato " << e << " kWh.\n";
-            }
-            else{
-                float e = (cp.getPower()*(currentTime - cp.getStartTime()).toInt()) / 60;
-                energyConsumed += e;
-                output1 << " - Il dispositivo: '" << cp.getName() << "' ha consumato " << e << " kWh.\n";
-            }
+        if((cp.getStartTime() + cp.getCycleDuration()) < currentTime){
+            float e = (cp.getPower()*(cp.getCycleDuration()).toInt()) / 60;
+            energyConsumed += e;
+            output1 << " - Il dispositivo: '" << cp.getName() << "' ha consumato " << e << " kWh.\n";
+        }
+        else{
+            float e = (cp.getPower()*(currentTime - cp.getStartTime()).toInt()) / 60;
+            energyConsumed += e;
+            output1 << " - Il dispositivo: '" << cp.getName() << "' ha consumato " << e << " kWh.\n";
         }
     }
        
@@ -240,7 +238,6 @@ std::string HomeSystem::show(std::string& name){
             }
             // Cerca nei dispositivi CP
             for (CP& cp : cpDevices){
-                std::ostringstream output;
                 if(cp.getName() == name){
                     if(cp.getStopTime() < currentTime){
                         float e = (cp.getPower()*(cp.getCycleDuration()).toInt()) / 60;

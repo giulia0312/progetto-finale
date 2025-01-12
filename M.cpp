@@ -27,7 +27,7 @@ std::string M::setTimer(Time t_start, Time t_stop){
     timerStart = t_start;
     timerStop = t_stop;
 
-    return "Impostato un timer per il dispositivo '" + getName() + "' dalle [" + t_start.print() + "] alle " + t_stop.print();
+    return "Impostato un timer per il dispositivo '" + getName() + "' dalle [" + t_start.print() + "] alle [" + t_stop.print() + "]\n";
 }
 
 bool M::isM(){
