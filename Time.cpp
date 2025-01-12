@@ -99,7 +99,7 @@ int Time::toInt(){
 //overload dell'operator +
 Time Time::operator+(Time& orario) {
     try{
-	    checkTime();
+	checkTime();
     }
     catch(const std::invalid_argument e){
     	std::cerr << e.what() << std::endl;
@@ -125,7 +125,7 @@ Time Time::operator+(Time& orario) {
 //overload dell'operator -
 Time Time::operator-(Time& orario) {
     try{
-	    checkTime();
+	checkTime();
     }
     catch(const std::invalid_argument e){
     	std::cerr << e.what() << std::endl;
@@ -152,7 +152,7 @@ Time Time::operator-(Time& orario) {
 //overload dell'operator <
 bool Time::operator<(Time& orario){
     try{
-	    checkTime();
+	checkTime();
     }
     catch(const std::invalid_argument e){
     	std::cerr << e.what() << std::endl;
@@ -173,7 +173,7 @@ bool Time::operator<(Time& orario){
 
 /*Time Time::operator++(){
     try{
-	    checkTime();
+	checkTime();
     }
     catch(const std::invalid_argument e){
     	std::cerr << e.what() << std::endl;
@@ -188,7 +188,7 @@ bool Time::operator<(Time& orario){
 
 bool Time::operator==(Time& orario){
     try{
-	    checkTime();
+	checkTime();
     }
     catch(const std::invalid_argument e){
     	std::cerr << e.what() << std::endl;
