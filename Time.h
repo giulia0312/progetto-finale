@@ -48,6 +48,6 @@ public:
     bool checkT(int h, int min);
 
     //controlla se il formato Time è di tipo hh:mm
-    static bool checkFormat(std::string orario);
+    bool checkFormat(std::string orario);
 
 #endif //TIME_H
