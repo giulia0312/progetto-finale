@@ -13,6 +13,8 @@ class Device
     protected:
     Time startTime;
     Time stopTime;
+    Time timerStart;
+    Time timerStop;
     std::string name;
     std::string ID;
     float power;
