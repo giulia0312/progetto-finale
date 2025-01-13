@@ -34,23 +34,33 @@ CP::CP(Id id, const std::string& n) : Device(id, n) {
         cycleDuration = Time(1, 0);
     }
     else
-        throw std::invalid_argument("Il dispositivo non è disponibile.");
+        throw std::invalid_argument("Il dispositivo non è disponibile.\n");
 }
 
-Time CP::getCycleDuration(){
+Time CP::getCycleDuration() const{
     return cycleDuration;
 }
 
-void CP::setStartTime(Time t){
+std::string CP::setTimerStart(Time t){
+    timerStart = t;
+    timerStop = t + cycleDuration;
+
     startTime = t;
     stopTime = t + cycleDuration;
+
+    return "Impostato un timer di accensione per il dispositivo '" + getName() + "' alle " + t.print();
 }
 
 void CP::removeTimer(){
-    startTime.reset();
-    stopTime.reset();
+    timerStart.reset();
+    timerStop.reset();
+
+    if(!is_on()){
+        startTime = Time(0, 0);
+        stopTime = Time(0, 0);
+    }
 }
 
-bool CP::isM(){
+bool CP::isM() const{
     return false;
 }

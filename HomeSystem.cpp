@@ -1,7 +1,7 @@
 #include "HomeSystem.h"
 #include "CP.h"
 #include "M.h"
-#include "Time.h"
+#include "MyTime.h"
 #include <iostream>
 #include <sstream>
 #include <string>
@@ -14,12 +14,12 @@
 //Potenza attuale inizializzata a 0
 //Tempo attuale inizializzato a 0
 HomeSystem::HomeSystem(const float maxPower)
-    : POWER{maxPower}, currentPower{0}, currentTime{0, 0}
+    : POWER{maxPower}, currentPower{0}
 {
     manualDevices = {
         M(Device::Id::FV, "Fotovoltaico"),
         M(Device::Id::FR, "Frigorifero"),
-        M(Device::Id::TS, "Pompa di calore con termostato"),
+        M(Device::Id::TS, "Termostato"),
         M(Device::Id::SB, "Scaldabagno")
     };
 
@@ -28,12 +28,14 @@ HomeSystem::HomeSystem(const float maxPower)
         CP(Device::Id::LT, "Lavatrice"),
         CP(Device::Id::LS, "Lavastoviglie"),
         CP(Device::Id::FM, "Microonde"),
-        CP(Device::Id::TP, "Tapparelle elettriche"),
+        CP(Device::Id::TP, "Tapparelle"),
         CP(Device::Id::TV, "Televisore")
     };
+
+    currentTime = Time(0, 0);
 }
 
-Time HomeSystem::getCurrentTime(){
+Time HomeSystem::getCurrentTime() const{
     return currentTime;
 }
 
@@ -54,9 +56,11 @@ std::string HomeSystem::setOn(std::string& name){
                         m.turnOff(currentTime); 
                         currentPower -= m.getPower();
                         removeActiveM(m);
-                        return "[" + currentTime.print() + "] Non è stato possibile accendere il dispositivo '" + m.getName() + "' perché è stata raggiunta la potenza massima.\n";
+                        return "[" + currentTime.print() + "] Non è stato possibile accendere il dispositivo '" + m.getName() + "' perché è stata raggiunta la potenza massima...\n";
                     }
-                    return "[" + currentTime.print() + "] Il dispositivo '" + name + "' si è acceso.\n";
+                    else
+                        m.setStartTime(currentTime);    //imposta l'orario effettivo di accensione
+                    return "[" + currentTime.print() + "] Il dispositivo '" + name + "' si è acceso\n";
                 }
             }
             // Cerca nei dispositivi CP
@@ -73,9 +77,10 @@ std::string HomeSystem::setOn(std::string& name){
                         cp.turnOff(currentTime); 
                         currentPower -= cp.getPower();
                         removeActiveCP(cp);
-                        return "[" + currentTime.print() + "] Il dispositivo '" + cp.getName() + "' si è spento, perché è stata raggiunta la potenza massima.\n";
-                    }
-                    return "[" + currentTime.print() + "] Il dispositivo '" + name + "' si è acceso.\n";
+                        return "[" + currentTime.print() + "] Il dispositivo '" + cp.getName() + "' si è spento, perché è stata raggiunta la potenza massima...\n";
+                    }else
+                        cp.setStartTime(currentTime);    //imposta l'orario effettivo di accensione
+                    return "[" + currentTime.print() + "] Il dispositivo '" + name + "' si è acceso\n";
                 }
             }
         }
@@ -97,7 +102,8 @@ std::string HomeSystem::setOff(std::string& name){
                     m.turnOff(currentTime);
                     currentPower -= m.getPower();
                     removeActiveM(m);
-                    return "[" + currentTime.print() + "] Il dispositivo '" + m.getName() + "' si è spento.\n";
+                    m.setStopTime(currentTime);    //imposta l'orario effettivo di spegnimento
+                    return "[" + currentTime.print() + "] Il dispositivo '" + m.getName() + "' si è spento\n";
                 }
             }
             // Cerca nei dispositivi CP
@@ -109,7 +115,8 @@ std::string HomeSystem::setOff(std::string& name){
                     cp.turnOff(currentTime);
                     currentPower -= cp.getPower();
                     removeActiveCP(cp);
-                    return "[" + currentTime.print() + "] Il dispositivo '" + cp.getName() + "' si è spento.\n";
+                    cp.setStopTime(currentTime);    //imposta l'orario effettivo di spegnimento
+                    return "[" + currentTime.print() + "] Il dispositivo '" + cp.getName() + "' si è spento\n";
                 }  
             }   
         }  
@@ -120,7 +127,7 @@ std::string HomeSystem::setOff(std::string& name){
 }
 
 std::string HomeSystem::setDeviceSchedule(M& m, Time startTimer, Time stopTimer){
-    return "[" + currentTime.print() + "]" + m.setTimer(startTimer, stopTimer);
+    return "[" + currentTime.print() + "] " + m.setTimer(startTimer, stopTimer);
 }
 
 std::string HomeSystem::remove(std::string& name){
@@ -129,13 +136,13 @@ std::string HomeSystem::remove(std::string& name){
             for (M& m : manualDevices){
                 if (m.getName() == name){
                     m.removeTimer();
-                    return "[" + currentTime.print() + "] Rimosso il timer dal dispositivo " + m.getName() + ".\n";
+                    return "[" + currentTime.print() + "] Rimosso il timer dal dispositivo " + m.getName() + "\n";
                 }
             }
             for (CP& cp : cpDevices){
                 if (cp.getName() == name){
                     cp.removeTimer();
-                    return "[" + currentTime.print() + "] Rimosso il timer dal dispositivo " + cp.getName() + ".\n";
+                    return "[" + currentTime.print() + "] Rimosso il timer dal dispositivo " + cp.getName() + "\n";
                 }
             }
         } 
@@ -147,58 +154,56 @@ std::string HomeSystem::remove(std::string& name){
                         
 std::string HomeSystem::show(){
     std::ostringstream output;
-    output << "[" << currentTime.print() << "]";
+    std::ostringstream output1;
 
     float energyProduced = 0.0;
     float energyConsumed = 0.0;
-
-    output << "Dispositivi Manuali: \n"; 
+ 
+    //dipositivi Manuali
     for (M& m : manualDevices){
         if(m.getStopTime() < currentTime){  //si è già spento
             if (m.getPower() < 0){
                 float e = (m.getPower()*(m.getStopTime() - m.getStartTime()).toInt()) / 60;
                 energyConsumed += e;
-                output << " - Il dispositivo: '" << m.getName() << "' ha consumato " << e << " kWh.\n";
+                output1 << " - Il dispositivo: '" << m.getName() << "' ha consumato " << e << " kWh\n";
             }
             else{    //il fotovoltaico ha power > 0
                 float e = m.getPower()*(m.getStopTime() - m.getStartTime()).toInt() / 60;
                 energyProduced += e;
-                output << " - Il dispositivo: '" << m.getName() << "' ha prodotto " << e << " kWh.\n";
+                output1 << " - Il dispositivo: '" << m.getName() << "' ha prodotto " << e << " kWh\n";
             }
         }
         else{   //si deve ancora spegnere
             if (m.getPower() < 0){
                 float e = (m.getPower()*(currentTime - m.getStartTime()).toInt()) / 60;
                 energyConsumed += e;
-                output << " - Il dispositivo: '" << m.getName() << "' ha consumato " << e << " kWh.\n";
+                output1 << " - Il dispositivo: '" << m.getName() << "' ha consumato " << e << " kWh\n";
             }
             else{    //il fotovoltaico ha power > 0
                 float e = m.getPower()*(currentTime - m.getStartTime()).toInt() / 60;
                 energyProduced += e;
-                output << " - Il dispositivo: '" << m.getName() << "' ha prodotto " << e << " kWh.\n";
+                output1 << " - Il dispositivo: '" << m.getName() << "' ha prodotto " << e << " kWh\n";
             }
         }
     }
-
-    output << "\nDispositivi a Ciclo Programmato: \n";
+    //dispositivi a Ciclo Prefissato
     for (CP& cp : cpDevices){
-        if (cp.is_on()){
-            if((cp.getStartTime() + cp.getCycleDuration()) < currentTime){
-                float e = (cp.getPower()*(cp.getCycleDuration()).toInt()) / 60;
-                energyConsumed += e;
-                output << " - Il dispositivo: '" << cp.getName() << "' ha consumato " << e << " kWh.\n";
-            }
-            else{
-                float e = (cp.getPower()*(currentTime - cp.getStartTime()).toInt()) / 60;
-                energyConsumed += e;
-                output << " - Il dispositivo: '" << cp.getName() << "' ha consumato " << e << " kWh.\n";
-            }
+        if(cp.getStopTime() < currentTime){  //si è già spento
+            float e = (cp.getPower()*(cp.getStopTime() - cp.getStartTime()).toInt()) / 60;
+            energyConsumed += e;
+            output1 << " - Il dispositivo: '" << cp.getName() << "' ha consumato " << e << " kWh\n";
+        }
+        else{   //è ancora acceso
+            float e = (cp.getPower()*(currentTime - cp.getStartTime()).toInt()) / 60;
+            energyConsumed += e;
+            output1 << " - Il dispositivo: '" << cp.getName() << "' ha consumato " << e << " kWh\n";
         }
     }
        
     output << "[" << currentTime.print() << "] Attualmente il sistema ha prodotto " << std::to_string(energyProduced) << " kWh ";
     output << "e consumato " << std::to_string(energyConsumed) << " kWh. Nello specifico: \n";
 
+    output << output1.str();
     return output.str();
 }                    
             
@@ -206,7 +211,7 @@ std::string HomeSystem::show(std::string& name){
     try{
         if(isValid(name)){
             std::ostringstream output;
-            output << "[" << currentTime.print() << "]";
+            output << "[" << currentTime.print() << "] ";
 
             // Cerca nei dispositivi M
             for (M& m : manualDevices){
@@ -214,36 +219,35 @@ std::string HomeSystem::show(std::string& name){
                     if(m.getStopTime() < currentTime){
                         if (m.getPower() < 0){
                             float e = (m.getPower()*(m.getStopTime() - m.getStartTime()).toInt()) / 60;
-                            output << " - Il dispositivo: '" << m.getName() << "' ha attualmente consumato " << std::to_string(e) << " kWh.\n";
+                            output << "Il dispositivo: '" << m.getName() << "' ha attualmente consumato " << std::to_string(e) << " kWh\n";
                         }
                         else{    //il fotovoltaico ha power > 0
                             float e = m.getPower()*(m.getStopTime() - m.getStartTime()).toInt() / 60;
-                            output << " - Il dispositivo: '" << m.getName() << "' ha attualmente prodotto " << std::to_string(e) << " kWh.\n";
+                            output << "Il dispositivo: '" << m.getName() << "' ha attualmente prodotto " << std::to_string(e) << " kWh\n";
                         }
                     }
                     else{
                         if (m.getPower() < 0){
                             float e = (m.getPower()*(currentTime - m.getStartTime()).toInt()) / 60;
-                            output << " - Il dispositivo: '" << m.getName() << "' ha attualmente consumato " << std::to_string(e) << " kWh.\n";
+                            output << "Il dispositivo: '" << m.getName() << "' ha attualmente consumato " << std::to_string(e) << " kWh\n";
                         }
                         else{    //il fotovoltaico ha power > 0
                             float e = m.getPower()*(currentTime - m.getStartTime()).toInt() / 60;
-                            output <<  " - Il dispositivo: '" << m.getName() << "' ha attualmente prodotto " << std::to_string(e) << " kWh.\n";
+                            output <<  "Il dispositivo: '" << m.getName() << "' ha attualmente prodotto " << std::to_string(e) << " kWh\n";
                         }
                     }
                 }
             }
             // Cerca nei dispositivi CP
             for (CP& cp : cpDevices){
-                std::ostringstream output;
                 if(cp.getName() == name){
                     if(cp.getStopTime() < currentTime){
                         float e = (cp.getPower()*(cp.getCycleDuration()).toInt()) / 60;
-                        output << " - Il dispositivo: '" << cp.getName() << "' ha attualmente consumato " << std::to_string(e) << " kWh.\n";
+                        output << "Il dispositivo: '" << cp.getName() << "' ha attualmente consumato " << std::to_string(e) << " kWh\n";
                     }
                     else{
                         float e = (cp.getPower()*(currentTime - cp.getStartTime()).toInt()) / 60;
-                        output << " - Il dispositivo: '" << cp.getName() << "' ha attualmente consumato " << std::to_string(e) << " kWh.\n";
+                        output << "Il dispositivo: '" << cp.getName() << "' ha attualmente consumato " << std::to_string(e) << " kWh\n";
                     }
                 }
             }
@@ -257,65 +261,42 @@ std::string HomeSystem::show(std::string& name){
 
 std::string HomeSystem::setTime(Time futureTime){ 
     try{
+        //controlla che non sia mezzanotte: se sì, aumenta di un minuto
+        Time midnight(0,0);
+        if(currentTime == midnight)
+            currentTime = midnight + Time(0, 1);
+
         if(futureTime.checkTime()){
             std::ostringstream output;
-            output << currentTime.getPresentTime(); //l'orario attuale è...
 
-            while(currentTime < futureTime){
-                for(int i = 0; i < manualDevices.size(); i++){
-                    if((manualDevices.at(i)).getStartTime() == currentTime){
-                        std::string name = (manualDevices.at(i)).getName();
+            while(currentTime < futureTime || currentTime == futureTime){
+                for(M& m : manualDevices){
+                    if(m.getTimerStart() == currentTime){
+                        std::string name = m.getName();
                         output << setOn(name);
                     }
-                    if((cpDevices.at(i)).getStartTime() == currentTime){
-                        output << currentTime.getPresentTime() << std::endl;
-                        output << "[" << currentTime.print() << "]";
-                        output << "Il dispositivo '" << cpDevices.at(i).getName() << "' si è acceso.\n";
-                    }
-                    if((manualDevices.at(i)).getStopTime() == currentTime){
-                        output << currentTime.getPresentTime() << std::endl;
-                        output << "[" << currentTime.print() << "]";
-                        output << "Il dispositivo '" << manualDevices.at(i).getName() << "' si è spento.\n";
-                    }
-                    if((cpDevices.at(i)).getStopTime() == currentTime){
-                        output << currentTime.getPresentTime() << std::endl;
-                        output << "[" << currentTime.print() << "]";
-                        output << "Il dispositivo '" << cpDevices.at(i).getName() << "' si è spento.\n";
+                    if(m.getTimerStop() == currentTime){
+                        std::string name = m.getName();
+                        output << setOff(name);
                     }
                 }
-                for (int j = manualDevices.size(); j < cpDevices.size(); j++){ 
-                    if((manualDevices.at(j)).getStartTime() == currentTime){
-                        output << currentTime.getPresentTime() << std::endl;
-                        output << "[" << currentTime.print() << "]";
-                        output << "Il dispositivo '" << manualDevices.at(j).getName() << "' si è acceso.\n";
+                for (CP& cp : cpDevices){ 
+                    if(cp.getTimerStart() == currentTime){
+                        std::string name = cp.getName();
+                        output << setOn(name);
                     }
-                    if((cpDevices.at(j)).getStartTime() == currentTime){
-                        output << currentTime.getPresentTime() << std::endl;
-                        output << "[" << currentTime.print() << "]";
-                        output << "Il dispositivo '" << cpDevices.at(j).getName() << "' si è acceso.\n";
-                    }
-                    if((manualDevices.at(j)).getStopTime() == currentTime){
-                        output << currentTime.getPresentTime() << std::endl;
-                        output << "[" << currentTime.print() << "]";
-                        output << "Il dispositivo '" << manualDevices.at(j).getName() << "' si è spento.\n";
-                    }
-                    if((cpDevices.at(j)).getStopTime() == currentTime){
-                        output << currentTime.getPresentTime() << std::endl;
-                        output << "[" << currentTime.print() << "]";
-                        output << "Il dispositivo '" << cpDevices.at(j).getName() << "' si è spento.\n";
+                    if(cp.getTimerStop() == currentTime){
+                        std::string name = cp.getName();
+                        output << setOff(name);
                     }    
                 }
-                    //incrementa il tempo di 1 minuto
-                    int totalMinutes = currentTime.toInt()+1;
-                    int newOra = totalMinutes / 60;     //nuove ore
-                    int newMinuti = totalMinutes % 60;  //nuovi minuti
-                    currentTime = Time(newOra, newMinuti);
-                }
+                currentTime = currentTime + Time(0, 1);
+            }
+            currentTime = currentTime - Time(0, 1);
 
-                output << "[" << futureTime.print() << "] L'orario attuale è " << futureTime.print() << "\n";
-                currentTime = futureTime;
+            output << currentTime.getPresentTime(); //l'orario attuale è...
 
-                return output.str();
+            return output.str();
         } 
     }
     catch (const std::invalid_argument& e){
@@ -324,16 +305,16 @@ std::string HomeSystem::setTime(Time futureTime){
 }
 
 std::string HomeSystem::resetTime(){
-    currentTime.reset();
     std::ostringstream output;
+    output << currentTime.reset();    //orario attuale è 00:00
 
     for (M& m : activeM){
         m.turnOff(currentTime);
-        output << "[" << currentTime.print() << "] Il dispositivo '" << m.getName() << "' si è spento.\n";
+        output << "[" << currentTime.print() << "] Il dispositivo '" << m.getName() << "' si è spento\n";
     }
     for (CP& cp : activeCP){
         cp.turnOff(currentTime);
-        output << "[" << currentTime.print() << "] Il dispositivo '" << cp.getName() << "' si è spento.\n";
+        output << "[" << currentTime.print() << "] Il dispositivo '" << cp.getName() << "' si è spento\n";
     }
 
     for(M& m : activeM){
@@ -343,19 +324,18 @@ std::string HomeSystem::resetTime(){
         removeActiveCP(cp);
     }
 
-    return output.str();   //l'orario attuale è 00:00
+    return output.str();
 }
 
 std::string HomeSystem::resetTimers(){
     std::ostringstream output;
     for (M& m : manualDevices){
         m.removeTimer();
-        output << "[" + currentTime.print() << "] Rimosso il timer dal dispositivo " << m.getName() << ".\n";
+        output << "[" + currentTime.print() << "] Rimosso il timer dal dispositivo '" << m.getName() << "'\n";
     }
     for (CP& cp : cpDevices){
         cp.removeTimer();
-        cp.removeTimer();
-        output << "[" + currentTime.print() << "] Rimosso il timer dal dispositivo " << cp.getName() << ".\n";
+        output << "[" + currentTime.print() << "] Rimosso il timer dal dispositivo '" << cp.getName() << "'\n";
     }
 
     return output.str();
@@ -417,7 +397,7 @@ float HomeSystem::getTotalPower(){
 }
 
 void HomeSystem::removeActiveM(M& m){
-    for (size_t i = 0; i < activeM.size(); ++i){
+    for (int i = 0; i < activeM.size(); ++i){
         if (activeM[i].getName() == m.getName()){
             activeM.erase(activeM.begin() + i);
             return;
@@ -426,7 +406,7 @@ void HomeSystem::removeActiveM(M& m){
 }
 
 void HomeSystem::removeActiveCP(CP& cp){
-    for (int i = 0; i < activeCP.size(); ++i){ //CHIEDERE PERCHè size_t
+    for (int i = 0; i < activeCP.size(); ++i){
         if (activeCP[i].getName() == cp.getName()){
             activeCP.erase(activeCP.begin() + i);
             return;
@@ -434,6 +414,6 @@ void HomeSystem::removeActiveCP(CP& cp){
     }
 }
 
-bool HomeSystem::powerOverload(){
+bool HomeSystem::powerOverload() const{
     return fabs(currentPower) > POWER;
 }

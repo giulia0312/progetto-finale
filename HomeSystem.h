@@ -1,17 +1,13 @@
 #ifndef HOMESYSTEM_H
 #define HOMESYSTEM_H
 
-#include "Device.h"
 #include "CP.h"
 #include "M.h"
-#include "Time.h"
+#include "MyTime.h"
 
 #include <vector>
-#include <string>
-
 
 class HomeSystem {
-
       std::vector<M> manualDevices;
       std::vector<CP> cpDevices;
       std::vector<M> activeM;
@@ -21,13 +17,12 @@ class HomeSystem {
       float currentPower;                 //Considera la potenza usata ogni volta che si attiva un elettrodomestico
       Time currentTime;                   //Considera il tempo attuale
 
-
       public:
       //Costruttore
       HomeSystem(const float power);
 
       //Funzione che restituisce il currentTime
-      Time getCurrentTime();
+      Time getCurrentTime() const;
 
       //Accende il dispositivo, sia CP che M
       std::string setOn(std::string& name); 
@@ -80,7 +75,7 @@ class HomeSystem {
       void removeActiveCP(CP& cp);
             
       //Calcola se c'è overload della potenza
-      bool powerOverload();           
+      bool powerOverload() const;           
 };
 
 #endif //HOMESYSTEM_H

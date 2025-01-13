@@ -1,18 +1,17 @@
 #ifndef DEVICE_H
 #define DEVICE_H
 
-#include "Time.h"
+#include "MyTime.h"
 
 #include <string>
 
 // classe base astratta che gestisce i dispositivi generici
-class Device
-{
+class Device{
     bool isOn;
     
     protected:
-    Time startTime;
-    Time stopTime;
+    Time startTime = Time(0, 0);
+    Time stopTime = Time(0, 0);
     Time timerStart;
     Time timerStop;
     std::string name;
@@ -27,17 +26,20 @@ class Device
     // Costruttore dispositivo generico che richiede ID e nome del dispositivo
     Device(Id id, const std::string& n);
 
-    std::string getName();
-    std::string getID();
-    float getPower();
-    Time getStartTime();
-    Time getStopTime();
+    std::string getName() const;
+    std::string getID() const;
+    float getPower() const;
+    Time getStartTime() const;
+    Time getStopTime() const;
+    Time getTimerStart() const;
+    Time getTimerStop() const;
 
-    virtual void setStartTime(Time t);
+    void setStartTime(Time t);
     void setStopTime(Time t);
+    virtual std::string setTimerStart(Time t);
 
     //resetta il timer del dispositivo
-    void removeTimer();
+    virtual void removeTimer();
 
     // imposta il dispositivo su "acceso", dato l'orario corrente
     void turnOn(Time t);
@@ -45,9 +47,9 @@ class Device
     void turnOff(Time t);
 
     // controlla se il dispositivo è acceso o spento
-    bool is_on();
+    bool is_on() const;
     // restituisce true se il dispositivo è Manuale, false se a Ciclo Prefissato
-    virtual bool isM() = 0;
+    virtual bool isM() const = 0;
 };
 
 //restituisce true se il nome del dispositivo esiste

@@ -7,7 +7,7 @@ M::M(Id id, const std::string& n) : Device(id, n) {
         ID = "FV";
         power = 1.5;
     }
-    else if(id == Id::TS){  //Pompa di calore + Termostato
+    else if(id == Id::TS){  //Pompa di calore con termostato
         ID = "TS";
         power = -2.0;
     }
@@ -27,9 +27,12 @@ std::string M::setTimer(Time t_start, Time t_stop){
     timerStart = t_start;
     timerStop = t_stop;
 
-    return "Impostato un timer per il dispositivo '" + getName() + "' dalle [" + t_start.print() + "] alle " + t_stop.print();
+    startTime = t_start;
+    stopTime = t_stop;
+
+    return "Impostato un timer per il dispositivo '" + getName() + "' dalle [" + t_start.print() + "] alle [" + t_stop.print() + "]\n";
 }
 
-bool M::isM(){
+bool M::isM() const{
     return true;
 }
