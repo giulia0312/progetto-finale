@@ -1,0 +1,35 @@
+#include "M.h"
+
+#include <stdexcept>
+
+M::M(Id id, const std::string& n) : Device(id, n) {
+    if(id == Id::FV){   //Impianto fotovoltaico
+        ID = "FV";
+        power = 1.5;
+    }
+    else if(id == Id::TS){  //Pompa di calore + Termostato
+        ID = "TS";
+        power = -2.0;
+    }
+    else if(id == Id::SB){  //Scaldabagno
+        ID = "SB";
+        power = -1.0;
+    }
+    else if(id == Id::FR){  //Frigorifero
+        ID = "FR";
+        power = -0.4;
+    }
+    else
+        throw std::invalid_argument("Il dispositivo non è disponibile.");
+}
+
+std::string M::setTimer(Time t_start, Time t_stop){
+    timerStart = t_start;
+    timerStop = t_stop;
+
+    return "Impostato un timer per il dispositivo '" + getName() + "' dalle [" + t_start.print() + "] alle [" + t_stop.print() + "]\n";
+}
+
+bool M::isM(){
+    return true;
+}
