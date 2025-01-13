@@ -5,7 +5,7 @@ project(DomoticSystem)
 include_directories(include)
 
 add_library(${PROJECT_NAME}
-  src/Time.cpp
+  src/MyTime.cpp
   src/HomeSystem.cpp
   src/Device.cpp
   src/M.cpp
