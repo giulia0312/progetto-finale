@@ -11,7 +11,7 @@ class M : public Device{
     std::string setTimer(Time t_start, Time t_stop);
 
     //restituisce false
-    bool isM() const;
+    bool isM() const override;
 };
 
 #endif
