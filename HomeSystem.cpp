@@ -10,7 +10,7 @@
 #include <vector>
 
 //Inizializzazione del Costruttore:
-//Limite massimo di potenza che si può assorbirerete, fornito in fase di inizializzazione del sistema, pari a 3,5 kW
+//Limite massimo di potenza che si può assorbire dalla rete, fornito in fase di inizializzazione del sistema, pari a 3,5 kW
 //Potenza attuale inizializzata a 0
 //Tempo attuale inizializzato a 0
 HomeSystem::HomeSystem(const float maxPower)
