@@ -22,7 +22,8 @@ class Device{
     // lista dei possibili ID per i dispositivi
     enum class Id {FV, TS, SB, FR, LT, LS, TP, FM, AS, TV};
 
-    Device() = delete;
+    Device() = delete;  //costruttore di default disabilitato
+    Device(const Device&) = delete;  //costruttore di copia disabilitato
     // Costruttore dispositivo generico che richiede ID e nome del dispositivo
     Device(Id id, const std::string& n);
 
@@ -50,6 +51,8 @@ class Device{
     bool is_on() const;
     // restituisce true se il dispositivo è Manuale, false se a Ciclo Prefissato
     virtual bool isM() const = 0;
+
+    Device& operator=(const Device&) = delete;  //assegnamento di copia disabilitato
 };
 
 //restituisce true se il nome del dispositivo esiste
