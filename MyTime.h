@@ -38,13 +38,12 @@ public:
     //verifica se l'orario fornito è nel futuro rispetto a quello corrente
     bool isFutureTime(Time orario);
 
-    //overload delgli operatori +  - < ++ ==
+    //overload delgli operatori +  - < ==
     Time operator+(Time orario);
     Time operator-(Time orario);
     bool operator<(Time orario);
-    //Time operator++();
     bool operator==(Time orario);
-};//Time
+};
 
     //verifica la validità dell'orario (range 00:00 - 23:59)
     bool checkT(int h, int min);
