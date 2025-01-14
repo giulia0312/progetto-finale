@@ -26,13 +26,23 @@ M::M(Id id, const std::string& n) : Device(id, n) {
 }
 
 std::string M::setTimer(Time t_start, Time t_stop){
-    timerStart = t_start;
-    timerStop = t_stop;
+    if(!is_on()){
+        timerStart = t_start;
+        timerStop = t_stop;
 
-    startTime = t_start;
-    stopTime = t_stop;
+        startTime = t_start;
+        stopTime = t_stop;
 
-    return "Impostato un timer per il dispositivo '" + getName() + "' dalle " + t_start.print() + " alle " + t_stop.print() + "\n";
+        return "Impostato un timer per il dispositivo '" + getName() + "' dalle " + t_start.print() + " alle " + t_stop.print() + "\n";
+    }
+    else{
+        timerStop = t_stop;
+        stopTime = t_stop;
+
+        return "Il dispositivo '" + getName() + "' è già stato acceso alle " + startTime.print() + ". Impostato l'orario di spegnimento alle " + t_stop.print() + "\n";
+    }
+
+    
 }
 
 bool M::isM() const{

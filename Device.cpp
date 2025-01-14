@@ -8,6 +8,7 @@
 Device::Device(Id id, const std::string& n){
     name = n;
     isOn = false;
+    actualPower = 0;
 }
 
 std::string Device::getName() const{
@@ -18,6 +19,9 @@ std::string Device::getID() const{
 }
 float Device::getPower() const{
     return power;
+}
+float Device::getActualPower() const{
+    return actualPower;
 }
 Time Device::getStartTime() const{
     return startTime;
@@ -43,6 +47,13 @@ std::string Device::setTimerStart(Time t){
     startTime = t;
 
     return "Impostato un timer di accensione per il dispositivo '" + getName() + "' alle " + t.print() + "\n";
+}
+
+void Device::addActualPower(){
+    actualPower += power * 1/60;
+}
+void Device::resetActualPower(){
+    actualPower = 0;
 }
 
 void Device::removeTimer(){

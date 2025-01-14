@@ -48,11 +48,15 @@ void CP::setStartTime(Time t){
     stopTime = t + cycleDuration;
 }
 std::string CP::setTimerStart(Time t){
-    timerStart = t;
-    timerStop = t + cycleDuration;
+    if(!is_on()){
+        timerStart = t;
+        timerStop = t + cycleDuration;
 
-    startTime = t;
-    stopTime = t + cycleDuration;
+        startTime = t;
+        stopTime = t + cycleDuration;
+    }
+    else
+        return "Il dispositivo '" + getName() + "' è già acceso. Impossibile impostare il timer di accensione.\n";
 
     return "Impostato un timer di accensione per il dispositivo '" + getName() + "' alle " + t.print() + "\n";
 }

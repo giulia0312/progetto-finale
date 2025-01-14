@@ -107,18 +107,19 @@ Time Time::operator+(Time orario) {
     	std::cerr << e.what() << std::endl;
     }
 
-    //somma dei minuti
+    //somma deii minuti
     int totalMinutes = this->toInt() + orario.toInt();
        
     //calcolo delle nuove ore e minuti
-    int newOra = totalMinutes / 60;
-    int newMinuti = totalMinutes % 60;
+    int newOra = totalMinutes / 60;    //nuove ore
+    int newMinuti = totalMinutes % 60; //nuovi minuti
     
     if (newOra >= 24) {
         newOra = 0;
         newMinuti = 0;
     }
-	
+
+    //restituisce un nuovo oggetto Time come risultato
     return Time(newOra, newMinuti);
 }
 
@@ -142,9 +143,10 @@ Time Time::operator-(Time orario) {
     }
         
     //calcolo delle nuove ore e minuti
-    int newOra = difference / 60;
-    int newMinuti = difference % 60;
+    int newOra = difference / 60;           //nuove ore
+    int newMinuti = difference % 60;        //nuovi minuti
     
+    //restituiamo il risultato come un nuovo oggetto Time
     return Time(newOra, newMinuti);
 }
 
@@ -152,7 +154,7 @@ Time Time::operator-(Time orario) {
 //overload dell'operator <
 bool Time::operator<(Time orario){
     try{
-	checkTime();
+	    checkTime();
     }
     catch(const std::invalid_argument e){
     	std::cerr << e.what() << std::endl;
@@ -172,7 +174,7 @@ bool Time::operator<(Time orario){
 
 bool Time::operator==(Time orario){
     try{
-	checkTime();
+	    checkTime();
     }
     catch(const std::invalid_argument e){
     	std::cerr << e.what() << std::endl;

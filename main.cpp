@@ -17,7 +17,7 @@ std::vector<std::string> wordSeparator(std::string in){
     return v;
 }
 
-void logInteraction(std::ofstream& logFile, const std::string& message){
+void logInteraction(std::ofstream& logFile, const std::string& message) {
     std::cout << message;  //mostra nel terminale
     logFile << message;    //salva nel file di log
 }
@@ -64,7 +64,7 @@ int main() {
 
         try{
             //controllo del comando
-            if (input == "exit"){
+            if (input == "exit") {
                 logInteraction(logFile, "\nUscita dal programma. \nArrivederci :)\n\n");
                 break;
             }
@@ -122,7 +122,7 @@ int main() {
                             else
                                 logInteraction(logFile, "Il comando non esiste...\n");
                         }
-                        else{   //se il dispositivo è a Ciclo Prefissato
+                        else {   //se il dispositivo è a Ciclo Prefissato
                             CP& cp = hs.findCP(deviceName);
                             command3 = words.at(2); //salva la terza parola del comando
                             if(command3 == "on"){
@@ -155,17 +155,17 @@ int main() {
                     logInteraction(logFile, "Il comando non esiste...\n");
             }
             
-            else if (input.compare(0, 2, "rm") == 0){
+            else if (input.compare(0, 2, "rm") == 0) {
                 std::vector<std::string> words = wordSeparator(input);
                 std::string deviceName;
 
-                if (words.at(0) == "rm" && words.size() == 2){
+                if (words.at(0) == "rm" && words.size() == 2) {
                     deviceName = words.at(1);
-                    if (isValid(deviceName)){
+                    if (isValid(deviceName)) {
                         std::string s = (hs.getCurrentTime()).getPresentTime() + hs.remove(deviceName);
                         logInteraction(logFile, s);
                     }
-                    else{
+                    else {
                         logInteraction(logFile, "Il dispositivo non esiste...\n");
                     }
                 }
@@ -175,18 +175,18 @@ int main() {
                 std::vector<std::string> words = wordSeparator(input);
                 std::string deviceName;
 
-                if (words.at(0) == "show" && words.size() > 0 && words.size() < 3){
-                    if (words.size() == 1){  // show
+                if (words.at(0) == "show" && words.size() > 0 && words.size() < 3) {
+                    if (words.size() == 1) {  // show
                         std::string s = (hs.getCurrentTime()).getPresentTime() + hs.show();
                         logInteraction(logFile, s);
                     }
-                    else{   // show devicename
+                    else {   // show devicename
                         deviceName = words.at(1);
-                        if (isValid(deviceName)){
+                        if (isValid(deviceName)) {
                             std::string s = (hs.getCurrentTime()).getPresentTime() + hs.show(deviceName);
                             logInteraction(logFile, s);
                         }
-                        else{
+                        else {
                             logInteraction(logFile, "Il dispositivo non esiste...\n");
                         }
                     }
@@ -218,7 +218,7 @@ int main() {
             }
         }
         catch(const std::exception& e){
-            std::cerr << e.what();
+            logInteraction(logFile, e.what());
         }
         
     }
