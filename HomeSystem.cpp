@@ -294,7 +294,7 @@ std::string HomeSystem::setTime(Time futureTime){
             }
             currentTime = currentTime - Time(0, 1);
 
-            //output << currentTime.getPresentTime(); //l'orario attuale è...
+            output << currentTime.getPresentTime(); //l'orario attuale è...
 
             return output.str();
         } 
