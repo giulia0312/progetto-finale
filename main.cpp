@@ -1,3 +1,5 @@
+//AUTRICE: Izzo Giada, 2101807
+
 #include "HomeSystem.h"
 #include <iostream>
 #include <sstream>
@@ -63,7 +65,7 @@ int main() {
         try{
             //controllo del comando
             if (input == "exit") {
-                logInteraction(logFile, "\nUscita dal programma. \nArrivederci.\n");
+                logInteraction(logFile, "\nUscita dal programma. \nArrivederci.\n\n");
                 break;
             }
             

@@ -1,3 +1,5 @@
+//AUTRICE: Tamburrano Giulia, 2101755
+
 #include "M.h"
 
 #include <stdexcept>
@@ -20,7 +22,7 @@ M::M(Id id, const std::string& n) : Device(id, n) {
         power = -0.4;
     }
     else
-        throw std::invalid_argument("Il dispositivo non è disponibile.");
+        throw std::invalid_argument("Il dispositivo non è disponibile.\n");
 }
 
 std::string M::setTimer(Time t_start, Time t_stop){
@@ -30,7 +32,7 @@ std::string M::setTimer(Time t_start, Time t_stop){
     startTime = t_start;
     stopTime = t_stop;
 
-    return "Impostato un timer per il dispositivo '" + getName() + "' dalle [" + t_start.print() + "] alle [" + t_stop.print() + "]\n";
+    return "Impostato un timer per il dispositivo '" + getName() + "' dalle " + t_start.print() + " alle " + t_stop.print() + "\n";
 }
 
 bool M::isM() const{

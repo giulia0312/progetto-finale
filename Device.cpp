@@ -1,3 +1,5 @@
+//AUTRICE: Tamburrano Giulia, 2101755
+
 #include "Device.h"
 
 #include <iostream>
@@ -40,14 +42,14 @@ std::string Device::setTimerStart(Time t){
     timerStart = t;
     startTime = t;
 
-    return "Impostato un timer di accensione per il dispositivo '" + getName() + "' alle " + t.print();
+    return "Impostato un timer di accensione per il dispositivo '" + getName() + "' alle " + t.print() + "\n";
 }
 
 void Device::removeTimer(){
     timerStart.reset();
     timerStop.reset();
 
-    if(is_on()){
+    if(is_on()){    //se un Manuale è acceso, lo si lascia acceso
         stopTime = Time(23, 59);
     }
     else{
@@ -77,26 +79,21 @@ bool isValid(std::string& name){
     )
         return true;
     else{
-        throw std::invalid_argument("Il nome del dispositivo non esiste.\n");
+        throw std::invalid_argument("Il dispositivo non esiste.\n");
         return false;
     }
 }
 bool isM(std::string& name){
-    try{
-        if(isValid(name)){
-        if(
-            name == "Fotovoltaico" || name == "Termostato" ||
-            name == "Scaldabagno" || name == "Frigorifero"
-        )
-            return true;
-        else if(
-            name == "Lavatrice" || name == "Lavastoviglie" || name == "Tapparelle" ||
-            name == "Microonde" || name == "Asciugatrice" || name == "Televisore"
-        )
-            return false;
-        }   
-    }
-    catch(std::invalid_argument& e){
-        std::cerr << e.what();
-    }
+    if(
+        name == "Fotovoltaico" || name == "Termostato" ||
+        name == "Scaldabagno" || name == "Frigorifero"
+    )
+        return true;
+    else if(
+        name == "Lavatrice" || name == "Lavastoviglie" || name == "Tapparelle" ||
+        name == "Microonde" || name == "Asciugatrice" || name == "Televisore"
+    )
+        return false;
+    else
+        throw std::invalid_argument("Il dispositivo non esiste.\n");
 }

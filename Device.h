@@ -1,3 +1,5 @@
+//AUTRICE: Tamburrano Giulia, 2101755
+
 #ifndef DEVICE_H
 #define DEVICE_H
 
@@ -34,7 +36,7 @@ class Device{
     Time getTimerStart() const;
     Time getTimerStop() const;
 
-    void setStartTime(Time t);
+    virtual void setStartTime(Time t);
     void setStopTime(Time t);
     virtual std::string setTimerStart(Time t);
 

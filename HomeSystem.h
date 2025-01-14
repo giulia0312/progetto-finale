@@ -1,3 +1,5 @@
+//AUTRICE: Natti Valentina, 2100618
+
 #ifndef HOMESYSTEM_H
 #define HOMESYSTEM_H
 

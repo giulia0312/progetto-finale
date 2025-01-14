@@ -1,3 +1,5 @@
+//AUTRICE: Izzo Giada, 2101807
+
 #include "MyTime.h"
 #include <string>
 #include <iostream>
@@ -150,7 +152,7 @@ Time Time::operator-(Time orario) {
 
 
 //overload dell'operator <
-bool Time::operator<(Time& orario){
+bool Time::operator<(Time orario){
     try{
 	    checkTime();
     }
@@ -170,7 +172,7 @@ bool Time::operator<(Time& orario){
     return false;
 }
 
-bool Time::operator==(Time& orario){
+bool Time::operator==(Time orario){
     try{
 	    checkTime();
     }

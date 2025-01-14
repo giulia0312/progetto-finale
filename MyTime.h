@@ -1,3 +1,5 @@
+//AUTRICE: Izzo Giada, 2101807
+
 #ifndef MYTIME_H
 #define MYTIME_H
 
@@ -8,10 +10,7 @@ private:
     int ora;                     //ore attuali
     int minuti;                  //minuti attuali
     std::string presentTime;     //orario corrente in formato stringa
-
-    //verifica se l'orario fornito è nel futuro rispetto a quello corrente
-    bool isFutureTime(Time orario);
-
+    
 public:
     //costruttori
     Time();
@@ -36,12 +35,15 @@ public:
     //trasforma le ore e i minuti in una somma di minuti
     int toInt();
 
+    //verifica se l'orario fornito è nel futuro rispetto a quello corrente
+    bool isFutureTime(Time orario);
+
     //overload delgli operatori +  - < ++ ==
     Time operator+(Time orario);
     Time operator-(Time orario);
-    bool operator<(Time& orario);
+    bool operator<(Time orario);
     //Time operator++();
-    bool operator==(Time& orario);
+    bool operator==(Time orario);
 };//Time
 
     //verifica la validità dell'orario (range 00:00 - 23:59)

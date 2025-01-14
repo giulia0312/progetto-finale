@@ -1,3 +1,5 @@
+//AUTRICE: Tamburrano Giulia, 2101755
+
 #include "CP.h"
 
 #include <stdexcept>
