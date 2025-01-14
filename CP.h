@@ -1,3 +1,5 @@
+//AUTRICE: Tamburrano Giulia, 2101755
+
 #ifndef CP_H
 #define CP_H
 
@@ -10,13 +12,18 @@ class CP : public Device{
     public:
     CP(Id id, const std::string& n);
 
-    Time getCycleDuration();
+    Time getCycleDuration() const;
     
-    //imposta l'orario d'inizio e di conseguenza anche di fine (in base al cycleDuration)
-    std::string setTimerStart(Time t);
+    //imposta orario d'accensione e di conseguenza anche di spegnimento
+    void setStartTime(Time t) override;
+    //imposta timer d'inizio e di conseguenza anche di fine (in base al cycleDuration)
+    std::string setTimerStart(Time t) override;
+
+    //nei CP, quando si rimuove il timer, finiscono comunque il ciclo corrente
+    void removeTimer() override;
     
     //restituisce false
-    bool isM();
+    bool isM() const override;
 };
 
 #endif

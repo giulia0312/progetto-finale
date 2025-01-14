@@ -1,3 +1,5 @@
+//AUTRICE: Tamburrano Giulia, 2101755
+
 #ifndef M_H
 #define M_H
 
@@ -11,7 +13,7 @@ class M : public Device{
     std::string setTimer(Time t_start, Time t_stop);
 
     //restituisce false
-    bool isM();
+    bool isM() const override;
 };
 
 #endif

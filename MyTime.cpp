@@ -1,3 +1,5 @@
+//AUTRICE: Izzo Giada, 2101807
+
 #include "MyTime.h"
 #include <string>
 #include <iostream>
@@ -46,7 +48,7 @@ bool Time::checkTime(){
     if((ora >= 0 && ora < 24) && (minuti >= 0 && minuti < 60))
         return true;
     else
-        throw std::invalid_argument("Tempo non valido");
+        throw std::invalid_argument("Tempo non valido.\n");
 }
 
 
@@ -150,7 +152,7 @@ Time Time::operator-(Time orario) {
 
 
 //overload dell'operator <
-bool Time::operator<(Time& orario){
+bool Time::operator<(Time orario){
     try{
 	    checkTime();
     }
@@ -170,23 +172,7 @@ bool Time::operator<(Time& orario){
     return false;
 }
 
-
-/*Time Time::operator++(){
-    try{
-	    checkTime();
-    }
-    catch(const std::invalid_argument e){
-    	std::cerr << e.what() << std::endl;
-    }
-    int totalMinutes = toInt()+1;
-    int newOra = totalMinutes / 60;     //nuove ore
-    int newMinuti = totalMinutes % 60;  //nuovi minuti
-    return Time(newOra, newMinuti);
-    
-}
-*/
-
-bool Time::operator==(Time& orario){
+bool Time::operator==(Time orario){
     try{
 	    checkTime();
     }
@@ -204,7 +190,7 @@ bool checkT(int h, int min) {
     	return true;
     }
     else
-        throw std::invalid_argument("Tempo non valido");
+        throw std::invalid_argument("Tempo non valido.\n");
 }
 
 
