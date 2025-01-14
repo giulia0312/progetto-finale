@@ -23,9 +23,6 @@ class HomeSystem {
       //Costruttore
       HomeSystem(const float power);
 
-      //Funzione che restituisce il currentTime
-      Time getCurrentTime() const;
-
       //Accende il dispositivo, sia CP che M
       std::string setOn(std::string& name); 
 
@@ -77,7 +74,10 @@ class HomeSystem {
       void removeActiveCP(CP& cp);
             
       //Calcola se c'è overload della potenza
-      bool powerOverload() const;           
+      bool powerOverload() const;
+
+      //Funzione che restituisce il currentTime
+      Time getCurrentTime() const;
 };
 
 #endif //HOMESYSTEM_H
