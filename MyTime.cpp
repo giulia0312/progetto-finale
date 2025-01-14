@@ -70,8 +70,8 @@ bool Time::isFutureTime(Time orario){
 
 
 //restituisce l'orario in formato stringa HH:MM
-//sintassi dell'operatore ternario:condizione ? valore_se_true : valore_se_false;
 std::string Time::print() const {
+    //sintassi dell'operatore ternario:condizione ? valore_se_true : valore_se_false;
     std::string hour = (ora < 10 ? "0" : "") + std::to_string(ora);
     std::string minute = (minuti < 10 ? "0" : "") + std::to_string(minuti);
     return hour + ":" + minute;
@@ -84,7 +84,6 @@ std::string Time::getPresentTime() const {
 }
 
 
-//resetta il tempo a 00:00
 std::string Time::reset(){
     ora=0; 
     minuti=0;
@@ -92,7 +91,6 @@ std::string Time::reset(){
 }
 
 
-//dati ora e minuti, trasformo il tutto in una somma di minuti
 int Time::toInt(){
     return ora*60 + minuti;    
 }
@@ -101,7 +99,7 @@ int Time::toInt(){
 //overload dell'operator +
 Time Time::operator+(Time orario) {
     try{
-	    checkTime();
+	checkTime();
     }
     catch(const std::invalid_argument e){
     	std::cerr << e.what() << std::endl;
@@ -111,15 +109,14 @@ Time Time::operator+(Time orario) {
     int totalMinutes = this->toInt() + orario.toInt();
        
     //calcolo delle nuove ore e minuti
-    int newOra = totalMinutes / 60;    //nuove ore
-    int newMinuti = totalMinutes % 60; //nuovi minuti
+    int newOra = totalMinutes / 60;
+    int newMinuti = totalMinutes % 60;
     
     if (newOra >= 24) {
         newOra = 0;
         newMinuti = 0;
     }
 
-    //restituisce un nuovo oggetto Time come risultato
     return Time(newOra, newMinuti);
 }
 
@@ -127,7 +124,7 @@ Time Time::operator+(Time orario) {
 //overload dell'operator -
 Time Time::operator-(Time orario) {
     try{
-	    checkTime();
+	checkTime();
     }
     catch(const std::invalid_argument e){
     	std::cerr << e.what() << std::endl;
@@ -143,10 +140,9 @@ Time Time::operator-(Time orario) {
     }
         
     //calcolo delle nuove ore e minuti
-    int newOra = difference / 60;           //nuove ore
-    int newMinuti = difference % 60;        //nuovi minuti
+    int newOra = difference / 60;
+    int newMinuti = difference % 60;
     
-    //restituiamo il risultato come un nuovo oggetto Time
     return Time(newOra, newMinuti);
 }
 
@@ -154,7 +150,7 @@ Time Time::operator-(Time orario) {
 //overload dell'operator <
 bool Time::operator<(Time orario){
     try{
-	    checkTime();
+	checkTime();
     }
     catch(const std::invalid_argument e){
     	std::cerr << e.what() << std::endl;
@@ -174,7 +170,7 @@ bool Time::operator<(Time orario){
 
 bool Time::operator==(Time orario){
     try{
-	    checkTime();
+	checkTime();
     }
     catch(const std::invalid_argument e){
     	std::cerr << e.what() << std::endl;
@@ -184,7 +180,7 @@ bool Time::operator==(Time orario){
     return false;
 }
 
-//verifica la validità dell'orario
+
 bool checkT(int h, int min) {
     if((h >= 0 && h < 24) && (min >= 0 && min < 60)){ //basta un false perchè dia errore
     	return true;
