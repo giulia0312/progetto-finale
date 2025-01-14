@@ -6,8 +6,11 @@ Imprecisioni riscontrate:
 - dopo il reset time, alcuni dispositivi già spenti causano la stampa dell'evento "il dispositivo si è spento"
 
 Comportamenti inaspettati:
-- sulla macchina virtuale (Ubuntu) il set time stampa sia prima che dopo il nuovo orario attuale
+- sulla macchina virtuale (Ubuntu) il set time stampa sia prima che dopo il nuovo orario attuale.
   ESEMPIO
   >> set time 10:00
   [10:00] L'orario attuale è 10:00
   [10:00] L'orario attuale è 10:00
+
+  Al contrario, su MacOS, dove abbiamo sviluppato il progetto, il comportamento della funzione risulta corretto, come da file di log.
+  
