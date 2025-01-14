@@ -52,7 +52,7 @@ std::string CP::setTimerStart(Time t){
     startTime = t;
     stopTime = t + cycleDuration;
 
-    return "Impostato un timer di accensione per il dispositivo '" + getName() + "' alle " + t.print();
+    return "Impostato un timer di accensione per il dispositivo '" + getName() + "' alle " + t.print() + "\n";
 }
 
 void CP::removeTimer(){
