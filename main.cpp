@@ -65,7 +65,7 @@ int main() {
         try{
             //controllo del comando
             if (input == "exit") {
-                logInteraction(logFile, "\nUscita dal programma. \nArrivederci.\n\n");
+                logInteraction(logFile, "\nUscita dal programma. \nArrivederci. :) \n\n");
                 break;
             }
             
