@@ -8,21 +8,21 @@
 // FUNZIONI AUSILIARIE
 std::vector<std::string> wordSeparator(std::string in){
     std::istringstream stream(in);  //flusso da stringa
-    std::vector<std::string> v; //per contenere le parole lette
+    std::vector<std::string> v;     //per contenere le parole lette
     std::string word;
-    while (stream >> word){  //usa ws come delimitatore
+    while (stream >> word){         //usa ws come delimitatore
         v.push_back(word);
     }
 
     return v;
 }
 
-void logInteraction(std::ofstream& logFile, const std::string& message) {
+void logInteraction(std::ofstream& logFile, const std::string& message){
     std::cout << message;  //mostra nel terminale
     logFile << message;    //salva nel file di log
 }
 
-int main() {
+int main(){
     HomeSystem hs(3.5);
     //apertura del file di log in modalità std::ofstream::trunc,
     //ovvero sovrascrive il file se esiste già
@@ -35,7 +35,6 @@ int main() {
     }
 
     logInteraction(logFile, "\n** Questo programma gestisce il tuo sistema domotico **\n\n");
-    //da cambiare stampa
     logInteraction(logFile, "Dispositivi della casa domotica:\n");
     logInteraction(logFile, "- Manuali: Fotovoltaico, Termostato, Scaldabagno, Frigorifero\n");
     logInteraction(logFile, "- a Ciclo Prefissato: Lavatrice, Lavastoviglie, Tapparelle, Microonde, Asciugatrice, Televisore\n");
@@ -69,7 +68,7 @@ int main() {
                 break;
             }
             
-            else if (input.compare(0, 8, "set time") == 0){
+            else if(input.compare(0, 8, "set time") == 0){
                 std::vector<std::string> words = wordSeparator(input);
 
                 if (words.at(1) == "time" && words.size() == 3 && checkFormat(words.at(2))){
@@ -82,13 +81,13 @@ int main() {
                 }
             }
 
-            else if (input.compare(0, 3, "set") == 0){
+            else if(input.compare(0, 3, "set") == 0){
                 std::vector<std::string> words = wordSeparator(input);
                 std::string deviceName;
                 std::string command3;
                 std::string command4;
                 
-                if (words.at(0) == "set" && words.size() > 2 && words.size() < 5){
+                if(words.at(0) == "set" && words.size() > 2 && words.size() < 5){
                     deviceName = words.at(1);
                     if(isValid(deviceName)){    //se il comando è valido
                         if(isM(deviceName)){    //se il dispositivo è Manuale
@@ -122,7 +121,7 @@ int main() {
                             else
                                 logInteraction(logFile, "Il comando non esiste...\n");
                         }
-                        else {   //se il dispositivo è a Ciclo Prefissato
+                        else{   //se il dispositivo è a Ciclo Prefissato
                             CP& cp = hs.findCP(deviceName);
                             command3 = words.at(2); //salva la terza parola del comando
                             if(command3 == "on"){
@@ -140,7 +139,7 @@ int main() {
                                     s += cp.setTimerStart(command3);
                                     logInteraction(logFile, s);
                                 }
-                                else{   //start + stop
+                                else{
                                     logInteraction(logFile, "Non è possibile impostare l'orario di spegnimento per dispositivi a Ciclo Prefissato.\n");
                                 }
                             }
@@ -155,45 +154,45 @@ int main() {
                     logInteraction(logFile, "Il comando non esiste...\n");
             }
             
-            else if (input.compare(0, 2, "rm") == 0) {
+            else if(input.compare(0, 2, "rm") == 0){
                 std::vector<std::string> words = wordSeparator(input);
                 std::string deviceName;
 
-                if (words.at(0) == "rm" && words.size() == 2) {
+                if(words.at(0) == "rm" && words.size() == 2){
                     deviceName = words.at(1);
-                    if (isValid(deviceName)) {
+                    if(isValid(deviceName)){
                         std::string s = (hs.getCurrentTime()).getPresentTime() + hs.remove(deviceName);
                         logInteraction(logFile, s);
                     }
-                    else {
+                    else{
                         logInteraction(logFile, "Il dispositivo non esiste...\n");
                     }
                 }
             }
                 
-            else if (input.compare(0, 4, "show") == 0){
+            else if(input.compare(0, 4, "show") == 0){
                 std::vector<std::string> words = wordSeparator(input);
                 std::string deviceName;
 
-                if (words.at(0) == "show" && words.size() > 0 && words.size() < 3) {
-                    if (words.size() == 1) {  // show
+                if(words.at(0) == "show" && words.size() > 0 && words.size() < 3){
+                    if (words.size() == 1){        //show
                         std::string s = (hs.getCurrentTime()).getPresentTime() + hs.show();
                         logInteraction(logFile, s);
                     }
-                    else {   // show devicename
+                    else{                          //show devicename
                         deviceName = words.at(1);
-                        if (isValid(deviceName)) {
+                        if(isValid(deviceName)){
                             std::string s = (hs.getCurrentTime()).getPresentTime() + hs.show(deviceName);
                             logInteraction(logFile, s);
                         }
-                        else {
+                        else{
                             logInteraction(logFile, "Il dispositivo non esiste...\n");
                         }
                     }
                 }
             }
             
-            else if (input.compare(0, 5, "reset") == 0){
+            else if(input.compare(0, 5, "reset") == 0){
                 std::vector<std::string> words = wordSeparator(input);
                 std::string command2 = words.at(1);
 
@@ -223,6 +222,6 @@ int main() {
         
     }
 
-    logFile.close();  // Chiudi il file di log al termine del programma
+    logFile.close();  //chiudi il file di log al termine del programma
     return 0;
 }
