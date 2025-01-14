@@ -37,10 +37,6 @@ HomeSystem::HomeSystem(const float maxPower)
     currentTime = Time(0, 0);
 }
 
-Time HomeSystem::getCurrentTime() const{
-    return currentTime;
-}
-
 std::string HomeSystem::setOn(std::string& name){
     try{
         if (isValid(name)){
