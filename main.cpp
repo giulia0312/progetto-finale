@@ -24,7 +24,7 @@ int main() {
     HomeSystem hs(3.5);
     //apertura del file di log in modalità std::ofstream::trunc,
     //ovvero sovrascrive il file se esiste già
-    std::ofstream logFile("log.txt", std::ofstream::trunc);
+    std::ofstream logFile("log1.txt", std::ofstream::trunc);
 
     //verifica che il file si apra correttamente
     if (!logFile.is_open()) {
@@ -34,8 +34,9 @@ int main() {
 
     logInteraction(logFile, "\n** Questo programma gestisce il tuo sistema domotico **\n\n");
     //da cambiare stampa
-    logInteraction(logFile, "Dispositivi della casa domotica: Fotovoltaico, Termostato, Scaldabagno, Frigorifero\n");
-    logInteraction(logFile, "Lavatrice, Lavastoviglie, Tapparelle, Microonde, Asciugatrice, Televisore\n");
+    logInteraction(logFile, "Dispositivi della casa domotica:\n");
+    logInteraction(logFile, "- Manuali: Fotovoltaico, Termostato, Scaldabagno, Frigorifero\n");
+    logInteraction(logFile, "- a Ciclo Prefissato: Lavatrice, Lavastoviglie, Tapparelle, Microonde, Asciugatrice, Televisore\n");
 
     std::string input;
     while(true){
@@ -49,148 +50,117 @@ int main() {
         logInteraction(logFile, "   show\n");
         logInteraction(logFile, "   show ${DEVICENAME}\n");
         logInteraction(logFile, "   set time ${TIME}\n");
-        logInteraction(logFile, "   reset time\n\n");
+        logInteraction(logFile, "   reset time\n");
+        logInteraction(logFile, "   reset timers\n");
+        logInteraction(logFile, "   reset all\n\n");
 
         //apertura flusso entrata (legge tutta la linea, inclusi ws)
         std::getline(std::cin, input);
-        if(input == "cet time")
-            std::cout << "È cet time!";
 
-        //salva l'input dell'utente nel file di log
-        logFile << input << std::endl;
+        //salva l'input dell'utente nel file di log, con ">>" per evidenziare l'input rispetto all'output
+        logFile << ">> " << input << std::endl;
 
-        //controllo del comando
-        if (input == "exit") {
-            logInteraction(logFile, "Uscita dal programma. \nArrivederci.\n");
-            break;
-        }
-
-        //da mettere qua set time?
-
-        else if (input.compare(0, 3, "set") == 0 && input.compare(0, 8, "set time") != 0){
-            std::vector<std::string> words = wordSeparator(input);
-            std::string deviceName;
-            std::string command3;
-            std::string command4;
+        try{
+            //controllo del comando
+            if (input == "exit") {
+                logInteraction(logFile, "\nUscita dal programma. \nArrivederci.\n");
+                break;
+            }
             
-            if (words.at(0) == "set" && words.size() > 2 && words.size() < 5){
-                deviceName = words.at(1);
-                if(isValid(deviceName)){    //se il comando è valido
-                    if(isM(deviceName)){    //se il dispositivo è Manuale
-                        M m = hs.findM(deviceName);
-                        command3 = words.at(2); //salva la terza parola del comando
-                        if(words.size() == 3 && command3 == "on"){
-                            std::string s = (hs.getCurrentTime()).getPresentTime() + hs.setOn(deviceName);
-                            logInteraction(logFile, s);
-                        }
-                        else if(words.size() == 3 && command3 == "off"){
-                            std::string s = (hs.getCurrentTime()).getPresentTime() + hs.setOff(deviceName);
-                            logInteraction(logFile, s);
-                        }
-                        else if(checkFormat(command3)){
-                            if(words.size() == 3){   //start
-                                std::string s = (hs.getCurrentTime()).getPresentTime();
-                                s += "[" + (hs.getCurrentTime()).print() + "] ";
-                                s += m.setTimerStart(command3);
+            else if (input.compare(0, 8, "set time") == 0){
+                std::vector<std::string> words = wordSeparator(input);
+
+                if (words.at(1) == "time" && words.size() == 3 && checkFormat(words.at(2))){
+                    Time time(words.at(2));
+                    std::string s = (hs.getCurrentTime()).getPresentTime() + hs.setTime(time);
+                    logInteraction(logFile, s);
+                }
+                else{
+                    logInteraction(logFile, "Il comando non esiste...\n");
+                }
+            }
+
+            else if (input.compare(0, 3, "set") == 0){
+                std::vector<std::string> words = wordSeparator(input);
+                std::string deviceName;
+                std::string command3;
+                std::string command4;
+                
+                if (words.at(0) == "set" && words.size() > 2 && words.size() < 5){
+                    deviceName = words.at(1);
+                    if(isValid(deviceName)){    //se il comando è valido
+                        if(isM(deviceName)){    //se il dispositivo è Manuale
+                            M& m = hs.findM(deviceName);
+                            command3 = words.at(2); //salva la terza parola del comando
+                            if(words.size() == 3 && command3 == "on"){
+                                std::string s = (hs.getCurrentTime()).getPresentTime() + hs.setOn(deviceName);
                                 logInteraction(logFile, s);
                             }
-                            else{   //start + stop : imposta il timer
-                                command4 = words.at(3); //salva la quarta parola del comando
-                                if(checkFormat(command4)){
-                                    Time start_t(command3);
-                                    Time stop_t(command4);
-                                    std::string s = (hs.getCurrentTime()).getPresentTime() + hs.setDeviceSchedule(m, start_t, stop_t);
+                            else if(words.size() == 3 && command3 == "off"){
+                                std::string s = (hs.getCurrentTime()).getPresentTime() + hs.setOff(deviceName);
+                                logInteraction(logFile, s);
+                            }
+                            else if(checkFormat(command3)){
+                                if(words.size() == 3){   //start
+                                    std::string s = (hs.getCurrentTime()).getPresentTime();
+                                    s += "[" + (hs.getCurrentTime()).print() + "] ";
+                                    s += m.setTimerStart(command3);
                                     logInteraction(logFile, s);
                                 }
+                                else{   //start + stop : imposta il timer
+                                    command4 = words.at(3); //salva la quarta parola del comando
+                                    if(checkFormat(command4)){
+                                        Time start_t(command3);
+                                        Time stop_t(command4);
+                                        std::string s = (hs.getCurrentTime()).getPresentTime() + hs.setDeviceSchedule(m, start_t, stop_t);
+                                        logInteraction(logFile, s);
+                                    }
+                                }
                             }
+                            else
+                                logInteraction(logFile, "Il comando non esiste...\n");
                         }
-                        else
-                            logInteraction(logFile, "A Il comando non esiste...\n");
-                    }
-                    else {   //se il dispositivo è a Ciclo Prefissato
-                        CP cp = hs.findCP(deviceName);
-                        command3 = words.at(2); //salva la terza parola del comando
-                        if(command3 == "on"){
-                            std::string s = (hs.getCurrentTime()).getPresentTime() + hs.setOn(deviceName);
-                            logInteraction(logFile, s);
-                        }
-                        else if(command3 == "off"){
-                            std::string s = (hs.getCurrentTime()).getPresentTime() + hs.setOff(deviceName);
-                            logInteraction(logFile, s);
-                        }
-                        else if(checkFormat(command3)){
-                            if(words.size() == 3){   //start
-                                std::string s = (hs.getCurrentTime()).getPresentTime();
-                                s += "[" + (hs.getCurrentTime()).print() + "] ";
-                                s += cp.setTimerStart(command3);
+                        else {   //se il dispositivo è a Ciclo Prefissato
+                            CP& cp = hs.findCP(deviceName);
+                            command3 = words.at(2); //salva la terza parola del comando
+                            if(command3 == "on"){
+                                std::string s = (hs.getCurrentTime()).getPresentTime() + hs.setOn(deviceName);
                                 logInteraction(logFile, s);
                             }
-                            else{   //start + stop
-                                logInteraction(logFile, "Non è possibile impostare l'orario di spegnimento per dispositivi a Ciclo Prefissato.");
+                            else if(command3 == "off"){
+                                std::string s = (hs.getCurrentTime()).getPresentTime() + hs.setOff(deviceName);
+                                logInteraction(logFile, s);
                             }
+                            else if(checkFormat(command3)){
+                                if(words.size() == 3){   //start
+                                    std::string s = (hs.getCurrentTime()).getPresentTime();
+                                    s += "[" + (hs.getCurrentTime()).print() + "] ";
+                                    s += cp.setTimerStart(command3);
+                                    logInteraction(logFile, s);
+                                }
+                                else{   //start + stop
+                                    logInteraction(logFile, "Non è possibile impostare l'orario di spegnimento per dispositivi a Ciclo Prefissato.\n");
+                                }
+                            }
+                            else
+                                logInteraction(logFile, "Il comando non esiste...\n");
                         }
-                        else
-                            logInteraction(logFile, "B Il comando non esiste...\n");
                     }
+                    else
+                        logInteraction(logFile, "Il dispositivo non esiste...\n");
                 }
                 else
-                    logInteraction(logFile, "Il dispositivo non esiste...\n");
+                    logInteraction(logFile, "Il comando non esiste...\n");
             }
-            else
-                logInteraction(logFile, "C Il comando non esiste...");
-        }
-        
-        else if (input.compare(0, 2, "rm") == 0) {
-            std::vector<std::string> words = wordSeparator(input);
-            std::string deviceName;
-
-            if (words.at(0) == "rm" && words.size() == 2) {
-                deviceName = words.at(1);
-                if (isValid(deviceName)) {
-                    std::string s = (hs.getCurrentTime()).getPresentTime() + hs.remove(deviceName);
-                    logInteraction(logFile, s);
-                }
-                else {
-                    logInteraction(logFile, "Il dispositivo non esiste...\n");
-                }
-            }
-        }
-
-        else if (input.compare(0, 8, "set time") == 0){ //RISISTEMA SET!!!
-            std::cout << "A";
-            std::vector<std::string> words = wordSeparator(input);
-
-            if (words.at(1) == "time") {    //DA RISISTEMARE LE CONDIZIONI!!!!
-                std::cout << "B";
-                if(words.size() == 3){
-                    std::cout << "B2";
-                    if(checkFormat(words.at(2))){
-                        std::cout << "C";
-                        Time time(words.at(2));
-                        std::string s = (hs.getCurrentTime()).getPresentTime() + hs.setTime(time);
-                        logInteraction(logFile, s);
-                        std::cout << "D";
-                    }
-                    else{
-                        logInteraction(logFile, "Il comando non esiste...\n");
-                    }
-                }
-            }
-        }
             
-        else if (input.compare(0, 4, "show") == 0){
-            std::vector<std::string> words = wordSeparator(input);
-            std::string deviceName;
+            else if (input.compare(0, 2, "rm") == 0) {
+                std::vector<std::string> words = wordSeparator(input);
+                std::string deviceName;
 
-            if (words.at(0) == "show" && words.size() > 0 && words.size() < 3) {
-                if (words.size() == 1) {  // show
-                    std::string s = (hs.getCurrentTime()).getPresentTime() + hs.show();
-                    logInteraction(logFile, s);
-                }
-                else {   // show devicename
+                if (words.at(0) == "rm" && words.size() == 2) {
                     deviceName = words.at(1);
                     if (isValid(deviceName)) {
-                        std::string s = (hs.getCurrentTime()).getPresentTime() + hs.show(deviceName);
+                        std::string s = (hs.getCurrentTime()).getPresentTime() + hs.remove(deviceName);
                         logInteraction(logFile, s);
                     }
                     else {
@@ -198,20 +168,57 @@ int main() {
                     }
                 }
             }
-        }
-            
-        else if (input == "reset time"){
-            std::vector<std::string> words = wordSeparator(input);
+                
+            else if (input.compare(0, 4, "show") == 0){
+                std::vector<std::string> words = wordSeparator(input);
+                std::string deviceName;
 
-            if (words.size() == 2) {
-                std::string s = (hs.getCurrentTime()).getPresentTime() + hs.resetTime();
-                logInteraction(logFile, s);
+                if (words.at(0) == "show" && words.size() > 0 && words.size() < 3) {
+                    if (words.size() == 1) {  // show
+                        std::string s = (hs.getCurrentTime()).getPresentTime() + hs.show();
+                        logInteraction(logFile, s);
+                    }
+                    else {   // show devicename
+                        deviceName = words.at(1);
+                        if (isValid(deviceName)) {
+                            std::string s = (hs.getCurrentTime()).getPresentTime() + hs.show(deviceName);
+                            logInteraction(logFile, s);
+                        }
+                        else {
+                            logInteraction(logFile, "Il dispositivo non esiste...\n");
+                        }
+                    }
+                }
+            }
+            
+            else if (input.compare(0, 5, "reset") == 0){
+                std::vector<std::string> words = wordSeparator(input);
+                std::string command2 = words.at(1);
+
+                if(words.size() == 2){
+                    if(command2 == "time"){
+                        std::string s = (hs.getCurrentTime()).getPresentTime() + hs.resetTime();
+                        logInteraction(logFile, s);
+                    }
+                    else if(command2 == "timers"){
+                        std::string s = (hs.getCurrentTime()).getPresentTime() + hs.resetTimers();
+                        logInteraction(logFile, s);
+                    }
+                    else if(command2 == "all"){
+                        std::string s = (hs.getCurrentTime()).getPresentTime() + hs.resetAll();
+                        logInteraction(logFile, s);
+                    }
+                }
+            }
+                
+            else{
+                logInteraction(logFile, "Comando inesistente.\n");
             }
         }
-            
-        else {
-            logInteraction(logFile, "Comando inesistente.\n");
+        catch(const std::exception& e){
+            std::cerr << e.what();
         }
+        
     }
 
     logFile.close();  // Chiudi il file di log al termine del programma
